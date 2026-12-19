@@ -31,7 +31,7 @@
       "decision_ref": "ADR-008",
       "evidence_status": "PARTIAL",
       "id": "FR-002",
-      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 up to three local product selections and unmeasured comparison; localSnapshot.ts \u2014 synthetic snapshot v2",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 up to three local product selections and unmeasured comparison; localSnapshot.ts \u2014 synthetic snapshot v2; 12_IMPLEMENTATION/cloudflare-r1-foundation/src/product-service.mjs",
       "module_id": "M08",
       "parent_id": "",
       "priority": "P0",
@@ -39,7 +39,7 @@
       "statement": "Add/remove up to 3 competitor apps",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore; TE-P3-001 (historical); TE-P3-002 (SQLite schema only)"
+      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore; TE-P3-001 (historical); TE-P3-002 (SQLite schema only); TE-P3-009 synthetic product API"
     },
     {
       "decision_ref": "ADR-006",
@@ -997,7 +997,7 @@
       "decision_ref": "ADR-008",
       "evidence_status": "PARTIAL",
       "id": "M08",
-      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local product selections and imported-intent comparison",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local product selections and imported-intent comparison; 12_IMPLEMENTATION/cloudflare-r1-foundation/src/product-service.mjs",
       "module_id": "M08",
       "parent_id": "",
       "priority": "Baseline",
@@ -1005,7 +1005,7 @@
       "statement": "Provide Competitor intelligence capability: Profiles; comparisons; positioning; business model; pricing; battlecards.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "TE-P2-015/019 synthetic comparison and product selection"
+      "verification_method": "TE-P2-015/019 synthetic comparison and product selection; TE-P3-009 synthetic product API"
     },
     {
       "decision_ref": "",

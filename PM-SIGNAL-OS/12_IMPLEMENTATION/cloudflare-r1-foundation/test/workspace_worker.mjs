@@ -2,6 +2,7 @@ import { parentPort, workerData } from "node:worker_threads";
 import { DatabaseSync } from "node:sqlite";
 import { createWorkspaceService } from "../src/workspace-service.mjs";
 import { createMembershipService } from "../src/membership-service.mjs";
+import { createProductService } from "../src/product-service.mjs";
 
 const sqlite = new DatabaseSync(workerData.path);
 sqlite.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 10000");
@@ -23,9 +24,10 @@ const gate = new Int32Array(workerData.gate);
 parentPort.postMessage({ ready: true });
 Atomics.wait(gate, 0, 0, 10000);
 try {
-  const result = workerData.mode === "demote"
-    ? await createMembershipService(db, { userId: workerData.actor }).change("ws-a", workerData.actor, "editor", true, 0)
-    : await createWorkspaceService(db, { userId: "alice" }).create({ name: "Research", idempotencyKey: workerData.key });
+  let result;
+  if (workerData.mode === "demote") result = await createMembershipService(db, { userId: workerData.actor }).change("ws-a", workerData.actor, "editor", true, 0);
+  else if (workerData.mode === "product") result = await createProductService(db, { userId: workerData.actor }).add("ws-a", "p1", 0, { name: workerData.name });
+  else result = await createWorkspaceService(db, { userId: "alice" }).create({ name: "Research", idempotencyKey: workerData.key });
   parentPort.postMessage({ result });
 } catch (error) {
   parentPort.postMessage({ error: String(error) });

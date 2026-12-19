@@ -179,7 +179,7 @@
       "requirement_ids": ["FR-001", "M01"],
       "status": "IN_PROGRESS",
       "blocked_by": ["E-03"],
-      "next_action": "TE-P3-005/006/007 record synthetic identity, workspace/member/project API and job recovery tests. Add usage controls, invitation/re-linking and safe real-job dispatch; confirm existing resource ownership and account no-spend limits, then test D1/Access."
+      "next_action": "TE-P3-005/006/007/009 record synthetic identity, workspace/member/project/product API and job recovery tests. Add product write retry receipts, usage controls, invitation/re-linking and safe real-job dispatch; confirm existing resource ownership and account no-spend limits, then test D1/Access."
     },
     {
       "id": "R1-B16",

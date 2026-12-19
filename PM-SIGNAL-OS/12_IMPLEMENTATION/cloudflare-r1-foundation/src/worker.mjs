@@ -3,6 +3,7 @@ import { createProjectApi } from "./project-api.mjs";
 import { createSyntheticJobApi } from "./synthetic-job-api.mjs";
 import { createWorkspaceApi } from "./workspace-api.mjs";
 import { createMembershipApi } from "./membership-api.mjs";
+import { createProductApi } from "./product-api.mjs";
 import { reply, validConfig, validPrincipal } from "./http-utils.mjs";
 
 /** Internal composition factory; production uses the default verified authenticator. */
@@ -32,6 +33,7 @@ export function createWorker(authFactory = createAccessAuthenticator) {
         }
         if (pathname === "/api/workspaces") return await createWorkspaceApi({ db: env.DB, authenticate, appOrigin: origin })(request);
         if (/^\/api\/workspaces\/[^/]+\/members(?:\/|$)/u.test(pathname)) return await createMembershipApi({ db: env.DB, authenticate, appOrigin: origin })(request);
+        if (/^\/api\/workspaces\/[^/]+\/projects\/[^/]+\/products(?:\/|$)/u.test(pathname)) return await createProductApi({ db: env.DB, authenticate, appOrigin: origin })(request);
         if (/^\/api\/workspaces\/[^/]+\/projects(?:\/|$)/u.test(pathname)) return await createProjectApi({ db: env.DB, authenticate, appOrigin: origin })(request);
         if (/^\/api\/workspaces\/[^/]+\/synthetic-jobs(?:\/|$)/u.test(pathname)) return await createSyntheticJobApi({ db: env.DB, authenticate, appOrigin: origin })(request);
         return reply({ error: "not_found" }, 404);

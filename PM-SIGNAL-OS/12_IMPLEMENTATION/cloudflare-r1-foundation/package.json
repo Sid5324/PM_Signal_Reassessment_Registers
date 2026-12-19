@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=24" },
-  "scripts": { "test": "node --test test/test_project_service.mjs test/test_synthetic_jobs.mjs test/test_access_identity.mjs test/test_project_api.mjs test/test_worker.mjs test/test_workspace_service.mjs test/test_membership_service.mjs" },
+  "scripts": { "test": "node --test test/test_project_service.mjs test/test_synthetic_jobs.mjs test/test_access_identity.mjs test/test_project_api.mjs test/test_worker.mjs test/test_workspace_service.mjs test/test_membership_service.mjs test/test_product_service.mjs" },
   "dependencies": { "jose": "6.3.1" }
 }

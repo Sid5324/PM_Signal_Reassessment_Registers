@@ -13,13 +13,13 @@ Requirements: `FR-001`, `FR-002`, `M01`; partial synthetic schema evidence only.
 
 ## Outcome
 
-`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a private-pilot Access assertion adapter, workspace/member/project APIs, and a synthetic-only job ledger with recovery. Fifty-nine Node tests and eight Python SQLite tests pass with synthetic data, recorded as `TE-P3-005/006/007`. They are not live Access/D1 tests, a real job executor, spending controls or a hosted release.
+`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a private-pilot Access assertion adapter, workspace/member/project/product APIs, and a synthetic-only job ledger with recovery. Synthetic SQLite tests are recorded as `TE-P3-005/006/007/009`. They are not live Access/D1 tests, a real job executor, spending controls or a hosted release.
 
 ADR-009/010 select Cloudflare hosting, multi-user workspaces and bounded concurrency. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation. The user's meaning of “MCB” remains to be clarified.
 
 ## Next batch
 
-Continue R1-B28: implement request/usage controls, invitation and identity re-linking, and safe real-job dispatch/recovery. Confirm the intended Cloudflare target and plan, then execute isolated synthetic D1/Access tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
+Continue R1-B28: implement request/usage controls, product write retry receipts, invitation and identity re-linking, and safe real-job dispatch/recovery. Confirm the intended Cloudflare target and plan, then execute isolated synthetic D1/Access tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
 
 ## Open blockers
 # Open Blockers and Decisions

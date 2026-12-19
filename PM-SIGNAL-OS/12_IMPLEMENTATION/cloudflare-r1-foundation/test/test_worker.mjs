@@ -32,7 +32,7 @@ before(async () => {
 beforeEach(() => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
-  for (const migration of ["0001_project_context.sql", "0002_synthetic_jobs.sql", "0003_workspace_creation.sql"]) sqlite.exec(readFileSync(new URL(`../migrations/${migration}`, import.meta.url), "utf8"));
+  for (const migration of ["0001_project_context.sql", "0002_synthetic_jobs.sql", "0003_workspace_creation.sql", "0004_product_revisions.sql"]) sqlite.exec(readFileSync(new URL(`../migrations/${migration}`, import.meta.url), "utf8"));
   sqlite.prepare("INSERT INTO pmsig_r1_workspaces (workspace_id,name,created_at) VALUES (?,?,?)").run("ws-a", "A", "2026-12-19T00:00:00.000Z");
   const member = sqlite.prepare("INSERT INTO pmsig_r1_memberships (workspace_id,user_id,role,active) VALUES (?,?,?,?)");
   member.run("ws-a", `cf_example-team_${owner}`, "owner", 1);
@@ -118,5 +118,33 @@ describe("Cloudflare Worker composition", () => {
     assert.equal((await worker.fetch(request(`${members}/cf_example-team_${owner}`, { method: "PATCH", body: { role: "viewer", active: false, revision: 0 } }), env)).status, 409);
     assert.equal((await worker.fetch(request(`${members}/${userId}`, { method: "PATCH", body: { role: "editor", active: false, revision: 0 } }), env)).status, 200);
     assert.equal((await worker.fetch(request("/api/workspaces/ws-a/projects", { method: "POST", token: tokens.newcomer, body: { name: "Denied", researchQuestion: "Why?" } }), env)).status, 404);
+  });
+
+  it("protects signed product setup and detects stale project revisions", async () => {
+    const projects = "/api/workspaces/ws-a/projects";
+    const response = await worker.fetch(request(projects, { method: "POST", body: { name: "Research", researchQuestion: "Why?" } }), env);
+    const project = (await response.json()).project;
+    const path = `${projects}/${project.id}/products`;
+    assert.equal((await worker.fetch(request(path, { method: "POST", token: tokens.viewer, body: { name: "Atlas", revision: 0 } }), env)).status, 404);
+    const added = await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0 } }), env);
+    assert.equal(added.status, 201);
+    assert.equal((await added.json()).revision, 1);
+    assert.equal((await worker.fetch(request(path, { method: "POST", body: { name: "Nova", revision: 0 } }), env)).status, 409);
+    const listed = await worker.fetch(request(path, { token: tokens.viewer }), env);
+    assert.equal((await listed.json()).products[0].name, "Atlas");
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1 } }), env)).status, 200);
+  });
+
+  it("rejects unauthorized and cross-origin product removal", async () => {
+    const projects = "/api/workspaces/ws-a/projects";
+    const created = await worker.fetch(request(projects, { method: "POST", body: { name: "Research", researchQuestion: "Why?" } }), env);
+    const project = (await created.json()).project;
+    const path = `${projects}/${project.id}/products`;
+    await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0 } }), env);
+    assert.equal((await worker.fetch(request(path, { token: tokens.newcomer }), env)).status, 404);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", token: tokens.viewer, body: { revision: 1 } }), env)).status, 404);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1 }, requestOrigin: "https://attacker.test" }), env)).status, 403);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1, extra: true } }), env)).status, 400);
+    assert.equal((await worker.fetch(request(`${path}/4`, { method: "DELETE", body: { revision: 1 } }), env)).status, 404);
   });
 });
