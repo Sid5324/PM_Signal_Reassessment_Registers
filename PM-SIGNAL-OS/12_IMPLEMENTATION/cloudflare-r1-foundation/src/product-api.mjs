@@ -23,12 +23,12 @@ export function createProductApi({ db, authenticate, appOrigin }) {
       if (request.headers.get("Origin") !== appOrigin) return reply({ error: "forbidden" }, 403);
       const input = await jsonBody(request);
       let result;
-      if (request.method === "POST" && !slot && fields(input, ["name", "revision"])) result = await service.add(workspaceId, projectId, input.revision, input);
-      else if (request.method === "DELETE" && slot && fields(input, ["revision"])) result = await service.remove(workspaceId, projectId, input.revision, Number(slot));
+      if (request.method === "POST" && !slot && fields(input, ["name", "revision", "idempotencyKey"])) result = await service.add(workspaceId, projectId, input.revision, input);
+      else if (request.method === "DELETE" && slot && fields(input, ["revision", "idempotencyKey"])) result = await service.remove(workspaceId, projectId, input.revision, Number(slot), input.idempotencyKey);
       else return reply({ error: "invalid" }, 400);
-      if (result.status === "added") return reply(result, 201);
+      if (result.status === "added") return reply(result, result.repeated ? 200 : 201);
       if (result.status === "removed") return reply(result, 200);
-      if (["conflict", "duplicate", "full"].includes(result.status)) return reply({ error: result.status }, 409);
+      if (["conflict", "duplicate", "full", "receipt_limit"].includes(result.status)) return reply({ error: result.status }, 409);
       if (result.status === "not_found") return reply({ error: "not_found" }, 404);
       if (result.status === "unavailable") return reply({ error: "unavailable" }, 503);
       return reply({ error: "invalid" }, 400);

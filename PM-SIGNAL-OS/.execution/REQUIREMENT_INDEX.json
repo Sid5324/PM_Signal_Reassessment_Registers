@@ -39,7 +39,7 @@
       "statement": "Add/remove up to 3 competitor apps",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore; TE-P3-001 (historical); TE-P3-002 (SQLite schema only); TE-P3-009 synthetic product API"
+      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore; TE-P3-001 (historical); TE-P3-002 (SQLite schema only); TE-P3-009 synthetic product API; TE-P3-010 synthetic retry receipts"
     },
     {
       "decision_ref": "ADR-006",
@@ -1005,7 +1005,7 @@
       "statement": "Provide Competitor intelligence capability: Profiles; comparisons; positioning; business model; pricing; battlecards.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "TE-P2-015/019 synthetic comparison and product selection; TE-P3-009 synthetic product API"
+      "verification_method": "TE-P2-015/019 synthetic comparison and product selection; TE-P3-009 synthetic product API; TE-P3-010 synthetic retry receipts"
     },
     {
       "decision_ref": "",

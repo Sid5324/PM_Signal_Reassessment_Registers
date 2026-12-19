@@ -26,7 +26,7 @@ Atomics.wait(gate, 0, 0, 10000);
 try {
   let result;
   if (workerData.mode === "demote") result = await createMembershipService(db, { userId: workerData.actor }).change("ws-a", workerData.actor, "editor", true, 0);
-  else if (workerData.mode === "product") result = await createProductService(db, { userId: workerData.actor }).add("ws-a", "p1", 0, { name: workerData.name });
+  else if (workerData.mode === "product") result = await createProductService(db, { userId: workerData.actor }).add("ws-a", "p1", 0, { name: workerData.name, idempotencyKey: `add-${workerData.actor}` });
   else result = await createWorkspaceService(db, { userId: "alice" }).create({ name: "Research", idempotencyKey: workerData.key });
   parentPort.postMessage({ result });
 } catch (error) {

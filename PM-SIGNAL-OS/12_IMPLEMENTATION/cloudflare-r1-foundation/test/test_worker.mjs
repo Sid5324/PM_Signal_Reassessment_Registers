@@ -32,7 +32,7 @@ before(async () => {
 beforeEach(() => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
-  for (const migration of ["0001_project_context.sql", "0002_synthetic_jobs.sql", "0003_workspace_creation.sql", "0004_product_revisions.sql"]) sqlite.exec(readFileSync(new URL(`../migrations/${migration}`, import.meta.url), "utf8"));
+  for (const migration of ["0001_project_context.sql", "0002_synthetic_jobs.sql", "0003_workspace_creation.sql", "0004_product_revisions.sql", "0005_product_receipts.sql"]) sqlite.exec(readFileSync(new URL(`../migrations/${migration}`, import.meta.url), "utf8"));
   sqlite.prepare("INSERT INTO pmsig_r1_workspaces (workspace_id,name,created_at) VALUES (?,?,?)").run("ws-a", "A", "2026-12-19T00:00:00.000Z");
   const member = sqlite.prepare("INSERT INTO pmsig_r1_memberships (workspace_id,user_id,role,active) VALUES (?,?,?,?)");
   member.run("ws-a", `cf_example-team_${owner}`, "owner", 1);
@@ -125,14 +125,15 @@ describe("Cloudflare Worker composition", () => {
     const response = await worker.fetch(request(projects, { method: "POST", body: { name: "Research", researchQuestion: "Why?" } }), env);
     const project = (await response.json()).project;
     const path = `${projects}/${project.id}/products`;
-    assert.equal((await worker.fetch(request(path, { method: "POST", token: tokens.viewer, body: { name: "Atlas", revision: 0 } }), env)).status, 404);
-    const added = await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0 } }), env);
+    assert.equal((await worker.fetch(request(path, { method: "POST", token: tokens.viewer, body: { name: "Atlas", revision: 0, idempotencyKey: "viewer" } }), env)).status, 404);
+    const added = await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0, idempotencyKey: "one" } }), env);
     assert.equal(added.status, 201);
     assert.equal((await added.json()).revision, 1);
-    assert.equal((await worker.fetch(request(path, { method: "POST", body: { name: "Nova", revision: 0 } }), env)).status, 409);
+    assert.equal((await worker.fetch(request(path, { method: "POST", body: { name: "Nova", revision: 0, idempotencyKey: "two" } }), env)).status, 409);
+    assert.equal((await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0, idempotencyKey: "one" } }), env)).status, 200);
     const listed = await worker.fetch(request(path, { token: tokens.viewer }), env);
     assert.equal((await listed.json()).products[0].name, "Atlas");
-    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1 } }), env)).status, 200);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1, idempotencyKey: "three" } }), env)).status, 200);
   });
 
   it("rejects unauthorized and cross-origin product removal", async () => {
@@ -140,11 +141,11 @@ describe("Cloudflare Worker composition", () => {
     const created = await worker.fetch(request(projects, { method: "POST", body: { name: "Research", researchQuestion: "Why?" } }), env);
     const project = (await created.json()).project;
     const path = `${projects}/${project.id}/products`;
-    await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0 } }), env);
+    await worker.fetch(request(path, { method: "POST", body: { name: "Atlas", revision: 0, idempotencyKey: "one" } }), env);
     assert.equal((await worker.fetch(request(path, { token: tokens.newcomer }), env)).status, 404);
-    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", token: tokens.viewer, body: { revision: 1 } }), env)).status, 404);
-    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1 }, requestOrigin: "https://attacker.test" }), env)).status, 403);
-    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1, extra: true } }), env)).status, 400);
-    assert.equal((await worker.fetch(request(`${path}/4`, { method: "DELETE", body: { revision: 1 } }), env)).status, 404);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", token: tokens.viewer, body: { revision: 1, idempotencyKey: "two" } }), env)).status, 404);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1, idempotencyKey: "two" }, requestOrigin: "https://attacker.test" }), env)).status, 403);
+    assert.equal((await worker.fetch(request(`${path}/1`, { method: "DELETE", body: { revision: 1, idempotencyKey: "two", extra: true } }), env)).status, 400);
+    assert.equal((await worker.fetch(request(`${path}/4`, { method: "DELETE", body: { revision: 1, idempotencyKey: "two" } }), env)).status, 404);
   });
 });
