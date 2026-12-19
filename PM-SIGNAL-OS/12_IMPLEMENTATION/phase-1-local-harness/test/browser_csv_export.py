@@ -28,8 +28,8 @@ with sync_playwright() as playwright:
     rows = list(csv.reader(io.StringIO(text, newline="")))
     assert rows[0] == ["section", "value"]
     assert any(row[0] == "supporting_evidence_id" and row[1].startswith("sig_") for row in rows)
-    assert any(row[0] == "counter_evidence_id" and row[1].startswith("sig_") for row in rows)
-    assert sum(row[0] == "limitation" for row in rows) == 2
+    assert not any(row[0] == "counter_evidence_id" for row in rows)
+    assert sum(row[0] == "limitation" for row in rows) == 3
     assert "Please add CSV export" not in text
     assert "The import is slow" not in text
     expect(page.get_by_role("button", name="Download Markdown brief")).to_be_visible()

@@ -26,8 +26,8 @@ with sync_playwright() as playwright:
     candidate = page.get_by_role("region", name="Candidate complaint opportunity")
     candidate.wait_for()
     assert candidate.get_by_role("list", name="Supporting evidence identifiers").locator("li").count() == 1
-    assert candidate.get_by_role("list", name="Counter-evidence identifiers").locator("li").count() == 1
-    assert candidate.get_by_role("list", name="Limitations").locator("li").count() == 2
+    assert candidate.get_by_text("No counter-evidence identifiers for this candidate scope.").is_visible()
+    assert candidate.get_by_role("list", name="Limitations").locator("li").count() == 3
     tab_to_button(page, "Download Markdown brief")
     with page.expect_download() as download_info:
         page.keyboard.press("Enter")

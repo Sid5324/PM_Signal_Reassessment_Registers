@@ -1,15 +1,15 @@
-# Active Batch: R1-B23 - Synthetic Browser Snapshot
+# Active Batch: R1-B27 - Theme-backed Briefs and Counter-evidence
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `FR-001`, `FR-006`, `FR-011`, `NFR-004`; partial synthetic evidence.
+Requirements: `FR-010`, `FR-011`, `FR-013`, `FR-014`; partial synthetic evidence.
 
 ## Outcome
 
-`test/browser_synthetic_snapshot.py` verifies explicit synthetic save/restore, correction recovery, cancellation, separate deletion, corrupt/unsupported payload rejection, disabled real-source UI, blocked storage and restored-state axe. Recorded as `TE-P2-018`; 19 tests, build and relevant browser regressions passed. A snapshot is a separate browser-local copy, not backup, secure real-data storage, or multi-tab conflict proof.
+`test/browser_theme_brief.py` verifies explicit support and counter-evidence, unassessed signals, escaped metadata, exports, v5 snapshot restore and v4 in-memory migration. Recorded as `TE-P2-022`; 21 tests, build and related browser checks passed. This is not automatic clustering or customer validation.
 
 ADR-008 selects a local-first, single-user R1 following user delegation; real-source rights and durable storage evidence remain open.
 
 ## Next batch
 
-R1-B24: implement selected-product setup and unmeasured comparison states, subject to a fresh budget and blocker check.
+R1-B28: inspect the R1 project lifecycle requirements and implement a bounded local project-management increment, subject to a fresh budget and blocker check.

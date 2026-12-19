@@ -1,4 +1,4 @@
-import type { Intent, Signal } from "./core.js";
+import { productKey, type CandidateTheme, type Intent, type Signal } from "./core.js";
 
 const DATABASE = "pm-signal-os-synthetic-snapshot";
 const STORE = "snapshots";
@@ -8,9 +8,19 @@ const MAX_RECORDS = 1_000;
 const INTENTS = new Set<Intent>(["complaint", "feature_request", "praise", "question", "comparison", "other", "unknown"]);
 
 export interface SyntheticSnapshot {
-  readonly version: 1;
+  readonly version: 5;
   readonly question: string;
   readonly records: readonly Signal[];
+  readonly products: readonly string[];
+  readonly savedFilters: readonly SavedFilter[];
+  readonly themes: readonly CandidateTheme[];
+}
+
+export interface SavedFilter {
+  readonly name: string;
+  readonly search: string;
+  readonly product: string;
+  readonly classification: Intent | "";
 }
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -54,7 +64,7 @@ function parseSnapshot(raw: unknown): SyntheticSnapshot {
   if (typeof raw !== "string" || new TextEncoder().encode(raw).byteLength > MAX_BYTES) throw new Error("The saved snapshot is invalid or too large.");
   let value: unknown;
   try { value = JSON.parse(raw) as unknown; } catch { throw new Error("The saved snapshot is invalid or too large."); }
-  if (!object(value) || value.version !== 1 || !bounded(value.question, 10_000) || !Array.isArray(value.records)
+  if (!object(value) || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4 && value.version !== 5) || !bounded(value.question, 10_000) || !Array.isArray(value.records)
     || value.records.length < 1 || value.records.length > MAX_RECORDS || !value.records.every(validSignal)) {
     throw new Error("The saved snapshot is invalid or unsupported.");
   }
@@ -62,7 +72,42 @@ function parseSnapshot(raw: unknown): SyntheticSnapshot {
   if (new Set(records.map((record) => record.id)).size !== records.length || new Set(records.map((record) => record.dedupKey)).size !== records.length) {
     throw new Error("The saved snapshot contains duplicate signals.");
   }
-  return { version: 1, question: value.question, records };
+  const products: unknown = value.version === 1 ? [] : value.products;
+  if (!Array.isArray(products) || products.length > 3 || !products.every((item) => bounded(item, 100) && productKey(item).length > 0)
+    || new Set(products.map((item: string) => productKey(item))).size !== products.length) {
+    throw new Error("The saved snapshot has invalid product selections.");
+  }
+  const savedFilters: unknown = value.version === 3 || value.version === 4 || value.version === 5 ? value.savedFilters : [];
+  if (!Array.isArray(savedFilters) || savedFilters.length > 10 || !savedFilters.every((filter) =>
+    object(filter) && bounded(filter.name, 80) && productKey(filter.name).length > 0
+      && bounded(filter.search, 256, true) && bounded(filter.product, 10_000, true)
+      && (filter.classification === "" || intent(filter.classification)))
+    || new Set(savedFilters.map((filter: SavedFilter) => productKey(filter.name))).size !== savedFilters.length) {
+    throw new Error("The saved snapshot has invalid filters.");
+  }
+  const rawThemes: unknown = value.version === 4 || value.version === 5 ? value.themes : [];
+  if (!Array.isArray(rawThemes)) throw new Error("The saved snapshot has invalid themes.");
+  const themes: unknown[] = value.version === 4
+    ? rawThemes.map((theme: unknown) => object(theme) ? { id: theme.id, name: theme.name, signalIds: theme.signalIds, counterSignalIds: [] } : theme)
+    : rawThemes;
+  const knownSignals = new Set(records.map((record) => record.id));
+  const validTheme = (theme: unknown): theme is CandidateTheme => {
+    if (!object(theme) || !bounded(theme.id, 16) || !/^theme_[1-9]\d{0,3}$/u.test(theme.id)
+      || !bounded(theme.name, 80) || productKey(theme.name).length === 0
+      || !Array.isArray(theme.signalIds) || !Array.isArray(theme.counterSignalIds)) return false;
+    const support = theme.signalIds;
+    const counter = theme.counterSignalIds;
+    return support.length > 0 && support.length <= MAX_RECORDS && counter.length <= MAX_RECORDS
+      && support.every((id: unknown) => typeof id === "string" && knownSignals.has(id))
+      && counter.every((id: unknown) => typeof id === "string" && knownSignals.has(id) && !support.includes(id))
+      && new Set(support).size === support.length && new Set(counter).size === counter.length;
+  };
+  if (themes.length > 10 || !themes.every(validTheme)
+    || new Set(themes.map((theme) => theme.id)).size !== themes.length
+    || new Set(themes.map((theme) => productKey(theme.name))).size !== themes.length) {
+    throw new Error("The saved snapshot has invalid themes.");
+  }
+  return { version: 5, question: value.question, records, products: products as string[], savedFilters: savedFilters as SavedFilter[], themes: themes as CandidateTheme[] };
 }
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -95,8 +140,8 @@ async function transact(mode: IDBTransactionMode, action: (store: IDBObjectStore
   } finally { db.close(); }
 }
 
-export async function saveSyntheticSnapshot(question: string, records: readonly Signal[]): Promise<void> {
-  const raw = JSON.stringify({ version: 1, question, records });
+export async function saveSyntheticSnapshot(question: string, records: readonly Signal[], products: readonly string[] = [], savedFilters: readonly SavedFilter[] = [], themes: readonly CandidateTheme[] = []): Promise<void> {
+  const raw = JSON.stringify({ version: 5, question, records, products, savedFilters, themes });
   parseSnapshot(raw);
   await transact("readwrite", (store) => store.put(raw, KEY));
 }

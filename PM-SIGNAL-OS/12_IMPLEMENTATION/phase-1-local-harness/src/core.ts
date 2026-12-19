@@ -129,6 +129,13 @@ export interface ProductIntentSummary {
   readonly counts: Readonly<Record<Intent, number>>;
 }
 
+export interface CandidateTheme {
+  readonly id: string;
+  readonly name: string;
+  readonly signalIds: readonly string[];
+  readonly counterSignalIds: readonly string[];
+}
+
 export interface OpportunityBrief {
   readonly title: string;
   readonly scope: string;
@@ -513,21 +520,24 @@ export function summariseByIntent(records: readonly Signal[]): readonly IntentCo
     .sort((left, right) => left.intent.localeCompare(right.intent));
 }
 
+export function productKey(value: string): string {
+  return value.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
+}
+
 /** Counts only imported records; an absent product is not measured. */
 export function summariseByProduct(records: readonly Signal[]): readonly ProductIntentSummary[] {
-  const products = new Map<string, { denominator: number; counts: Record<Intent, number> }>();
+  const products = new Map<string, { product: string; denominator: number; counts: Record<Intent, number> }>();
   for (const record of records) {
-    let product = products.get(record.product);
+    const key = productKey(record.product);
+    let product = products.get(key);
     if (!product) {
-      product = { denominator: 0, counts: { complaint: 0, feature_request: 0, praise: 0, question: 0, comparison: 0, other: 0, unknown: 0 } };
-      products.set(record.product, product);
+      product = { product: record.product, denominator: 0, counts: { complaint: 0, feature_request: 0, praise: 0, question: 0, comparison: 0, other: 0, unknown: 0 } };
+      products.set(key, product);
     }
     product.denominator += 1;
     product.counts[record.effectiveIntent] += 1;
   }
-  return [...products.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([product, value]) => ({ product, denominator: value.denominator, counts: value.counts }));
+  return [...products.values()].sort((left, right) => left.product.localeCompare(right.product));
 }
 
 export function createOpportunityBrief(records: readonly Signal[], intent: Intent): OpportunityBrief {
@@ -535,25 +545,44 @@ export function createOpportunityBrief(records: readonly Signal[], intent: Inten
     .filter((record) => record.effectiveIntent === intent)
     .map((record) => record.id)
     .sort();
-  const counterEvidence = records
-    .filter((record) => record.effectiveIntent !== intent)
-    .map((record) => record.id)
-    .sort();
   return {
     title: `Candidate ${intent.replaceAll("_", " ")} opportunity`,
-    scope: `${supporting.length} of ${records.length} imported records matched the deterministic rule.`,
+    scope: `${supporting.length} of ${records.length} imported records have this current intent label.`,
     evidenceIds: supporting,
-    counterEvidenceIds: counterEvidence,
+    counterEvidenceIds: [],
     limitations: [
-      "This is deterministic rule-based triage, not a validated customer need.",
+      "This uses rule-based suggestions and human corrections, not a validated customer need.",
+      "Review source coverage, denominators and representative evidence before deciding.",
+      "Other signals have not been assessed as counter-evidence.",
+    ],
+  };
+}
+
+export function createThemeOpportunityBrief(records: readonly Signal[], theme: CandidateTheme): OpportunityBrief {
+  const available = new Set(records.map((record) => record.id));
+  const evidenceIds = theme.signalIds.filter((id) => available.has(id)).slice().sort();
+  const counterEvidenceIds = theme.counterSignalIds.filter((id) => available.has(id)).slice().sort();
+  return {
+    title: `Candidate ${theme.name} opportunity`,
+    scope: `${evidenceIds.length} of ${records.length} imported records are included in this manual theme.`,
+    evidenceIds,
+    counterEvidenceIds,
+    limitations: [
+      "This is a manually grouped candidate, not automatic clustering or a validated customer need.",
+      "Counter-evidence is manually designated; other signals have not been assessed.",
       "Review source coverage, denominators and representative evidence before deciding.",
     ],
   };
 }
 
+function markdownInline(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replace(/[\r\n]+/gu, " ").replace(/[\\`*_[\]{}()!#|]/gu, "\\$&");
+}
+
 export function exportBriefMarkdown(brief: OpportunityBrief): string {
   return [
-    `# ${brief.title}`,
+    `# ${markdownInline(brief.title)}`,
     "",
     "## Scope",
     brief.scope,

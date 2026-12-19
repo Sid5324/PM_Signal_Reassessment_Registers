@@ -15,9 +15,9 @@
       "title": "Consolidated product decision request",
       "release": "FOUNDATION",
       "requirement_ids": [],
-      "status": "BLOCKED",
-      "blocked_by": ["D-01", "D-02", "D-03", "D-04"],
-      "next_action": "Request explicit user decisions; do not assume the recommended hosted profile."
+      "status": "PARTIALLY_RESOLVED",
+      "blocked_by": ["D-03", "D-04"],
+      "next_action": "ADR-008 records the user-delegated local-first product direction; validate target-user assumptions and establish real-source rights and formal release authority."
     },
     {
       "id": "R1-B06",
@@ -141,9 +141,45 @@
       "title": "Selected-product setup and comparison scope",
       "release": "R1",
       "requirement_ids": ["FR-002", "FR-012"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-019; app identities and real-source validation remain unproven."
+    },
+    {
+      "id": "R1-B25",
+      "title": "Saved signal filters",
+      "release": "R1",
+      "requirement_ids": ["FR-015", "M04"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-020; saved filters persist only in an explicit synthetic snapshot."
+    },
+    {
+      "id": "R1-B26",
+      "title": "Evidence-linked candidate themes",
+      "release": "R1",
+      "requirement_ids": ["FR-010", "FR-011", "FR-012", "M12"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-021; grouping is manual and does not prove automatic clustering."
+    },
+    {
+      "id": "R1-B27",
+      "title": "Theme-backed briefs and counter-evidence",
+      "release": "R1",
+      "requirement_ids": ["FR-010", "FR-011", "FR-013", "FR-014"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-022; manual evidence roles and unassessed signals do not constitute validated findings."
+    },
+    {
+      "id": "R1-B28",
+      "title": "Local project lifecycle",
+      "release": "R1",
+      "requirement_ids": ["FR-001", "M01"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Implement and test up to three explicit session product selections, including duplicate/limit checks and unmeasured comparison states; preserve existing imported data."
+      "next_action": "Inspect project create/edit/archive requirements and choose a bounded synthetic local increment; preserve snapshot compatibility."
     },
     {
       "id": "R1-B16",

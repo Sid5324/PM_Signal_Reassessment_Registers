@@ -5,6 +5,7 @@ import {
   InMemoryJobLedger,
   correctIntent,
   createOpportunityBrief,
+  createThemeOpportunityBrief,
   exportBriefMarkdown,
   exportBriefCsv,
   importCsv,
@@ -49,6 +50,23 @@ describe("Phase 1 deterministic import harness", () => {
     const result = await importCsv(request({ source: { ...request().source, rights: "authorized" } }), importedAt);
     if (result.state !== "succeeded") throw new Error("Expected success");
     await expect(saveSyntheticSnapshot("Question", result.records)).rejects.toThrow("invalid or unsupported");
+  });
+
+  it("rejects a snapshot theme that references a missing signal", async () => {
+    const result = await importCsv(request({ workspaceId: "local_r1", source: { ...request().source, id: "source_demo", label: "Local declared source" } }), importedAt);
+    if (result.state !== "succeeded") throw new Error("Expected success");
+    await expect(saveSyntheticSnapshot("Question", result.records, [], [], [{ id: "theme_1", name: "Test", signalIds: ["sig_missing"], counterSignalIds: [] }])).rejects.toThrow("invalid themes");
+  });
+  it("does not treat unrelated signals as counter-evidence and rejects overlapping designations", async () => {
+    const result = await importCsv(request({ workspaceId: "local_r1", source: { ...request().source, id: "source_demo", label: "Local declared source" } }), importedAt);
+    if (result.state !== "succeeded") throw new Error("Expected success");
+    const first = result.records[0]!.id;
+    expect(createOpportunityBrief(result.records, "complaint").counterEvidenceIds).toEqual([]);
+    const theme = { id: "theme_1", name: "<img src=x>", signalIds: [first], counterSignalIds: [first] };
+    await expect(saveSyntheticSnapshot("Question", result.records, [], [], [theme])).rejects.toThrow("invalid themes");
+    const brief = createThemeOpportunityBrief(result.records, { ...theme, counterSignalIds: [] });
+    expect(exportBriefMarkdown(brief)).toContain("&lt;img src=x&gt;");
+    expect(brief.counterEvidenceIds).toEqual([]);
   });
   it("quotes CSV cells and prefixes formula-like metadata without exporting raw signals", () => {
     const csv = exportBriefCsv({
@@ -171,11 +189,11 @@ describe("Phase 1 deterministic import harness", () => {
   it("renders a byte-stable UTF-8 Markdown template for a candidate brief", () => {
     const brief = {
       title: "Candidate feature request opportunity",
-      scope: "2 of 2 imported records matched the deterministic rule.",
+      scope: "2 of 2 imported records have this current intent label.",
       evidenceIds: ["sig_alpha", "sig_beta"],
       counterEvidenceIds: [],
       limitations: [
-        "This is deterministic rule-based triage, not a validated customer need.",
+        "This uses rule-based suggestions and human corrections, not a validated customer need.",
         "Review source coverage, denominators and representative evidence before deciding.",
       ],
     };
@@ -183,7 +201,7 @@ describe("Phase 1 deterministic import harness", () => {
       "# Candidate feature request opportunity",
       "",
       "## Scope",
-      "2 of 2 imported records matched the deterministic rule.",
+      "2 of 2 imported records have this current intent label.",
       "",
       "## Supporting evidence IDs",
       "- sig_alpha",
@@ -192,7 +210,7 @@ describe("Phase 1 deterministic import harness", () => {
       "## Counter-evidence IDs",
       "",
       "## Limitations",
-      "- This is deterministic rule-based triage, not a validated customer need.",
+      "- This uses rule-based suggestions and human corrections, not a validated customer need.",
       "- Review source coverage, denominators and representative evidence before deciding.",
       "",
     ].join("\n");

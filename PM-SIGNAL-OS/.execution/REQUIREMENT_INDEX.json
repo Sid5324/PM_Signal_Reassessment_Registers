@@ -7,8 +7,8 @@
       "R4": 31
     },
     "by_status": {
-      "PARTIALLY_IMPLEMENTED": 20,
-      "PROPOSED": 288
+      "PARTIALLY_IMPLEMENTED": 25,
+      "PROPOSED": 283
     },
     "total": 308
   },
@@ -28,18 +28,18 @@
       "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "FR-002",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 up to three local product selections and unmeasured comparison; localSnapshot.ts \u2014 synthetic snapshot v2",
       "module_id": "M08",
       "parent_id": "",
       "priority": "P0",
       "release": "R1",
       "statement": "Add/remove up to 3 competitor apps",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
+      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore"
     },
     {
       "decision_ref": "ADR-006",
@@ -140,18 +140,18 @@
       "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007 local UI and browser proof"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "FR-010",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 manual evidence-linked candidate themes; localSnapshot.ts \u2014 synthetic snapshot v5",
       "module_id": "M12",
       "parent_id": "",
       "priority": "P1",
       "release": "R1",
       "statement": "Candidate theme clustering",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
+      "verification_method": "TE-P2-021 manual candidate-theme creation, membership edits, comparison and snapshot compatibility; TE-P2-022"
     },
     {
       "decision_ref": "ADR-006",
@@ -165,7 +165,7 @@
       "statement": "Human correction of labels/membership",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007/011 local UI and keyboard browser proof; TE-P2-018"
+      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007/011 local UI and keyboard browser proof; TE-P2-018; TE-P2-021; TE-P2-022"
     },
     {
       "decision_ref": "ADR-008",
@@ -179,7 +179,7 @@
       "statement": "Cross-product theme comparison",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001; TE-P2-015 synthetic product/intent comparison and accessible table"
+      "verification_method": "TE-P1-001; TE-P2-015 synthetic product/intent comparison and accessible table; TE-P2-019; TE-P2-021"
     },
     {
       "decision_ref": "",
@@ -193,7 +193,7 @@
       "statement": "Opportunity brief creation",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (16 passing local synthetic tests); TE-P2-001/002/008/009 local UI, repeat-download and candidate-inspection browser proof"
+      "verification_method": "TE-P1-001: npm run check (16 passing local synthetic tests); TE-P2-001/002/008/009 local UI, repeat-download and candidate-inspection browser proof; TE-P2-022"
     },
     {
       "decision_ref": "ADR-006",
@@ -207,21 +207,21 @@
       "statement": "Markdown/CSV export",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (15 passing local synthetic tests); TE-P2-001/002/006/008 local UI, content-safety and repeat-download browser proof; TE-P2-017"
+      "verification_method": "TE-P1-001: npm run check (15 passing local synthetic tests); TE-P2-001/002/006/008 local UI, content-safety and repeat-download browser proof; TE-P2-017; TE-P2-022"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "FR-015",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 named ledger filters; localSnapshot.ts \u2014 synthetic snapshot v3",
       "module_id": "M04",
       "parent_id": "",
       "priority": "P2",
       "release": "R1",
       "statement": "Saved filters",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
+      "verification_method": "TE-P2-020 synthetic filter save/apply/remove and snapshot compatibility"
     },
     {
       "decision_ref": "",
@@ -591,7 +591,7 @@
       "decision_ref": "ADR-008",
       "evidence_status": "PARTIAL",
       "id": "M04",
-      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local signal ledger search/filter, provenance and correction display",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local signal ledger search, named filters, provenance and correction display",
       "module_id": "M04",
       "parent_id": "",
       "priority": "Baseline",
@@ -599,7 +599,7 @@
       "statement": "Provide Signal inbox capability: Search; filters; saved views; review; bulk actions; undo.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "TE-P2-007/014/016 local correction, provenance and search/filter browser evidence"
+      "verification_method": "TE-P2-007/014/016 local correction, provenance and search/filter browser evidence; TE-P2-020"
     },
     {
       "decision_ref": "",
@@ -994,18 +994,18 @@
       "verification_method": "Define input contract, permission, success/error states and a fixture before implementation."
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "M08",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local product selections and imported-intent comparison",
       "module_id": "M08",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Provide Competitor intelligence capability: Profiles; comparisons; positioning; business model; pricing; battlecards.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Mark unverified claims and unknown features"
+      "verification_method": "TE-P2-015/019 synthetic comparison and product selection"
     },
     {
       "decision_ref": "",
@@ -1372,18 +1372,18 @@
       "verification_method": "Define input contract, permission, success/error states and a fixture before implementation."
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "M12",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 manual evidence-linked candidate themes and per-product counts",
       "module_id": "M12",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Provide Insight engine capability: Clustering; taxonomy; anomalies; trends; synthesis; confidence; gaps.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Reproducible run with versioned inputs and corrections"
+      "verification_method": "TE-P2-021 synthetic manual themes and snapshot proof"
     },
     {
       "decision_ref": "",

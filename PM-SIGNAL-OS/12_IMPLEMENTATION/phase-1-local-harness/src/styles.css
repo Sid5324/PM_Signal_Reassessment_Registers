@@ -18,6 +18,9 @@ h2 { margin-top: 0; }
 .snapshot-panel { margin: 1rem 0; }
 .snapshot-panel button { margin: 0 .35rem .5rem 0; }
 .snapshot-panel .helper { margin: .4rem 0 0; }
+.product-setup input { width: 100%; padding: .55rem; background: #fffdf6; color: #1b211d; }
+.product-setup li { margin: .4rem 0; }
+.product-setup .helper { margin: .8rem 0 0; }
 .import-grid, .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .panel { background: #fffaf0; border: 1px solid #1b211d; box-shadow: 5px 5px 0 #b8b29f; padding: 1.15rem; }
 label, .mapping { display: grid; gap: .35rem; margin: .8rem 0; }
@@ -39,8 +42,17 @@ dt { font-family: "Courier New", monospace; text-transform: uppercase; }
 .comparison-panel caption { text-align: left; font-weight: bold; padding-bottom: .5rem; }
 .comparison-panel th, .comparison-panel td { border: 1px solid #b8b29f; padding: .45rem; text-align: left; }
 .comparison-panel th { background: #ece7d8; }
+.themes-panel { margin: 1rem 0; }
+.themes-panel > input { width: 100%; padding: .55rem; background: #fffdf6; color: #1b211d; }
+.theme-evidence label { display: flex; align-items: flex-start; gap: .5rem; }
+.theme-evidence input { flex: none; margin-top: .2rem; }
+.theme-evidence span, .theme-card code { overflow-wrap: anywhere; }
+.theme-card { border-top: 1px solid #b8b29f; margin-top: 1rem; padding-top: .8rem; }
+.theme-card h3 { margin: 0; }
 .ledger { display: grid; gap: .75rem; }
 .ledger-filters input[type="search"] { width: 100%; padding: .55rem; background: #fffdf6; color: #1b211d; }
+.saved-filters input { width: 100%; padding: .55rem; background: #fffdf6; color: #1b211d; }
+.saved-filters .helper { margin: .8rem 0 0; }
 .ledger article { border-top: 1px solid #b8b29f; padding-top: .75rem; }
 .ledger p { white-space: pre-wrap; }
 .provenance { border-left: 3px solid #b8b29f; padding: .35rem .7rem; }

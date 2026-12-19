@@ -13,6 +13,10 @@
       "log": ".execution/logs/browser-candidate-evidence-latest.log",
       "status": "PASS"
     },
+    "browser_candidate_themes": {
+      "log": ".execution/logs/browser-candidate-themes-latest.log",
+      "status": "PASS"
+    },
     "browser_content_safety": {
       "log": ".execution/logs/browser-content-safety-latest.log",
       "status": "PASS"
@@ -45,12 +49,20 @@
       "log": ".execution/logs/browser-product-comparison-latest.log",
       "status": "PASS"
     },
+    "browser_product_selection": {
+      "log": ".execution/logs/browser-product-selection-latest.log",
+      "status": "PASS"
+    },
     "browser_provenance": {
       "log": ".execution/logs/browser-provenance-latest.log",
       "status": "PASS"
     },
     "browser_repeated_import": {
       "log": ".execution/logs/browser-repeated-import-latest.log",
+      "status": "PASS"
+    },
+    "browser_saved_filters": {
+      "log": ".execution/logs/browser-saved-filters-latest.log",
       "status": "PASS"
     },
     "browser_signal_filters": {
@@ -67,6 +79,10 @@
     },
     "browser_synthetic_snapshot": {
       "log": ".execution/logs/browser-synthetic-snapshot-latest.log",
+      "status": "PASS"
+    },
+    "browser_theme_brief": {
+      "log": ".execution/logs/browser-theme-brief-latest.log",
       "status": "PASS"
     },
     "build": {

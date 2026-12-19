@@ -14,7 +14,7 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Validate and import locally").click()
     page.get_by_role("heading", name="Signal ledger").wait_for()
 
-    signal = page.locator(".ledger article").first
+    signal = page.locator(".ledger article").nth(1)
     details = signal.locator("details")
     summary = details.locator("summary")
     summary.focus()

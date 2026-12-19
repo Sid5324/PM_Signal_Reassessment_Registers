@@ -36,8 +36,8 @@ describe("Local Evidence Desk", () => {
     await user.click(screen.getByRole("button", { name: "Validate and import locally" }));
     const candidate = await screen.findByRole("region", { name: "Candidate complaint opportunity" });
     expect(screen.getByRole("list", { name: "Supporting evidence identifiers" }).children).toHaveLength(1);
-    expect(screen.getByRole("list", { name: "Counter-evidence identifiers" }).children).toHaveLength(1);
-    expect(screen.getByRole("list", { name: "Limitations" }).children).toHaveLength(2);
+    expect(screen.queryByRole("list", { name: "Counter-evidence identifiers" })).toBeNull();
+    expect(screen.getByRole("list", { name: "Limitations" }).children).toHaveLength(3);
     expect(candidate.textContent).not.toContain("Please add CSV export");
     expect(candidate.textContent).not.toContain("The import is slow");
   });

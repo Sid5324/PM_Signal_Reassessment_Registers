@@ -11,9 +11,13 @@ Repeated imports into the single declared local source add previously unseen sig
 
 Each signal has a keyboard-accessible provenance panel showing its evidence ID, declared source and rights, input row, and local session timestamps. The timestamps are explicitly distinguished from the time the underlying feedback was originally collected.
 
-The signal ledger supports local case-insensitive text, product and classification filters with an empty state and reset. Filters affect the ledger only; the candidate and comparison continue to use all session signals.
+The signal ledger supports local case-insensitive text, product and classification filters with an empty state and reset. Up to ten named filters can be applied or removed and are retained only in an explicitly saved synthetic snapshot. Filters affect the ledger only; the candidate and comparison continue to use all session signals.
 
 An explicitly saved synthetic snapshot can restore the research question, signals and correction history after reload. It is a separate browser-local copy with explicit deletion; the UI explains that source removal does not remove it. Real-source import is disabled until its rights and lifecycle safeguards are ready.
+
+Up to three product names can be selected for the comparison. Names are compared case-insensitively, duplicate and fourth entries are rejected, and an unmeasured product is distinct from a measured zero. Selection removal does not delete imported signals; current synthetic snapshots preserve product selections while v1 snapshots restore with none.
+
+Users can manually group signals into candidate themes, edit membership, inspect evidence IDs and compare member counts against each selected product's imported-signal denominator. A candidate brief can use a selected theme and its explicitly designated counter-evidence. Signals not designated for either role remain unassessed; intent-based briefs do not automatically label other signals as counter-evidence. This is manual grouping, not automatic or validated clustering.
 
 The interface never uses a selected file path. It reads the browser-provided `File` object only after a 256 KiB size check, keeps content in session memory, and sends no file content to a service. Mapping state uses null-prototype records and blocks prototype-sensitive column names. The local removal dialog focuses Keep source each time it opens and supports keyboard Escape cancellation and returned focus. Confirmed removal clears session signals and staged CSV text, selected file, mapping, result and rights selection; stale pending file reads/imports cannot restage them. It does not erase the original file, exports or prove secure memory wiping.
 
@@ -23,7 +27,7 @@ The visual direction is intentionally an evidence desk rather than a dashboard: 
 
 | Check | Result |
 |---|---|
-| Component/core tests | PASS - 19 Vitest tests across 2 files |
+| Component/core tests | PASS - 21 Vitest tests across 2 files |
 | Static type/build | PASS - `tsc --noEmit` and Vite static build |
 | Dependency audit | PASS - `npm audit --audit-level=high --no-fund` found 0 vulnerabilities |
 | Rendered local browser smoke | PASS - rights gate, synthetic file selection, import, native-dialog Escape, source deletion; no console errors |
@@ -40,6 +44,10 @@ The visual direction is intentionally an evidence desk rather than a dashboard: 
 | Rendered signal filter path | PASS - local text/product/classification filters, empty/reset states, unchanged comparison scope and imported-state axe; no console errors |
 | Rendered CSV export path | PASS - repeated synthetic CSV brief downloads match and omit raw feedback; formula-like metadata cases covered in core tests |
 | Synthetic browser snapshot | PASS - explicit save/restore, correction recovery, separate deletion, corruption and storage-blocked handling; no console errors |
+| Product selection and snapshot migration | PASS - three-product limit, duplicate and fourth-product rejection, unmeasured state, removal without data deletion, current snapshot restore and v1 compatibility |
+| Named filter and snapshot migration | PASS - save/apply/remove, duplicate and ten-filter limits, v3 restore and v2 compatibility; source removal clears session filters |
+| Manual candidate themes | PASS - evidence membership creation/editing, per-product denominator/zero/unmeasured counts, source cleanup, v4 snapshot restore and v3 compatibility |
+| Theme-backed briefs | PASS - manually designated support/counter roles, unassessed signals, escaped theme title, metadata-only downloads, v5 restore and v4 in-memory migration |
 | Automated accessibility rules | PASS - local axe-core 4.14.1 returned 0 violations for WCAG 2/2.1/2.2 A/AA tags on the initial rendered page |
 | Screenshot review | PASS - `test-artifacts/browser-smoke.png` and `test-artifacts/browser-candidate-evidence.png` reviewed locally |
 
@@ -53,4 +61,4 @@ This is not a production-ready product, multi-user app, Cloudflare proof, real-d
 
 ## Next safe work
 
-Complete local persistence lifecycle, migration and recovery evidence; implement selected-product setup and remaining R1 workflows; complete manual screen-reader, 200% zoom and reduced-motion checks. Hosted deployment remains a separate future decision.
+Complete local persistence lifecycle/recovery evidence and remaining R1 workflows; complete manual screen-reader, 200% zoom and reduced-motion checks. Hosted deployment remains a separate future decision.

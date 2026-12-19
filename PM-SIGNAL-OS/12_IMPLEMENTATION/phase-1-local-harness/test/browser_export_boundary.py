@@ -38,10 +38,10 @@ with sync_playwright() as playwright:
     assert b"\r\n" not in first
     markdown = first.decode("utf-8")
     assert page.evaluate("window.__pmSignalExportBlobType") == "text/markdown;charset=utf-8"
-    assert markdown.startswith("# Candidate feature request opportunity\n\n## Scope\n2 of 2 imported records matched the deterministic rule.\n")
+    assert markdown.startswith("# Candidate feature request opportunity\n\n## Scope\n2 of 2 imported records have this current intent label.\n")
     assert markdown.count("- sig_") == 2
     assert "## Counter-evidence IDs\n\n## Limitations" in markdown
-    assert "This is deterministic rule-based triage, not a validated customer need." in markdown
+    assert "This uses rule-based suggestions and human corrections, not a validated customer need." in markdown
     assert "Please add CSV export" not in markdown
     assert "The import is slow" not in markdown
 

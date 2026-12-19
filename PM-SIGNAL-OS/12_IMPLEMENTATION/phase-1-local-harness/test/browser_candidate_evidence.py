@@ -16,13 +16,11 @@ with sync_playwright() as playwright:
 
     candidate = page.get_by_role("region", name="Candidate complaint opportunity")
     supporting = page.get_by_role("list", name="Supporting evidence identifiers")
-    counter = page.get_by_role("list", name="Counter-evidence identifiers")
     limitations = page.get_by_role("list", name="Limitations")
     assert supporting.locator("li").count() == 1
-    assert counter.locator("li").count() == 1
-    assert limitations.locator("li").count() == 2
+    assert page.get_by_text("No counter-evidence identifiers for this candidate scope.").is_visible()
+    assert limitations.locator("li").count() == 3
     assert "sig_" in supporting.text_content()
-    assert "sig_" in counter.text_content()
     assert "Please add CSV export" not in candidate.text_content()
     assert "The import is slow" not in candidate.text_content()
 
