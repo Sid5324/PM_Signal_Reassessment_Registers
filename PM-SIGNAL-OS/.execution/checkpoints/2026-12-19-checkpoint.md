@@ -13,20 +13,20 @@ Requirements: `FR-001`, `FR-002`, `M01`; partial synthetic schema evidence only.
 
 ## Outcome
 
-`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a candidate D1 project/product schema with six passing synthetic SQLite tests, recorded as `TE-P3-001`. It is not a live D1 test, authentication, authorization or an implemented hosted workflow.
+`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a candidate shared-workspace and project schema with eight passing synthetic SQLite tests including simultaneous guarded writes, recorded as `TE-P3-002`. It is not a live D1 test, authentication, authorization, a job executor or an implemented hosted workflow.
 
-ADR-009 selects Cloudflare hosting. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation.
+ADR-009/010 select Cloudflare hosting, multi-user workspaces and bounded concurrency. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation. The user's meaning of “MCB” remains to be clarified.
 
 ## Next batch
 
-Continue R1-B28: confirm the intended Cloudflare target and plan; build authenticated server-side project operations and execute isolated synthetic D1 tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
+Continue R1-B28: confirm the intended Cloudflare target and plan; build authenticated, workspace-scoped server-side project operations and bounded job execution, then execute isolated synthetic D1 tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
 
 ## Open blockers
 # Open Blockers and Decisions
 
 | ID | Decision or missing evidence | Effect | Status |
 |---|---|---|---|
-| D-01 | Validate the selected target user and primary task | Individual PM and cross-product research selected in ADR-008; customer evidence remains missing | HYPOTHESIS SELECTED; NOT VALIDATED |
+| D-01 | Validate target users and primary tasks | ADR-010 selects multi-user shared workspaces; customer evidence and role workflows remain missing | HYPOTHESIS SELECTED; NOT VALIDATED |
 | D-02 | Implement and verify selected Cloudflare-hosted profile | ADR-009 supersedes local-first hosting; authentication, authorization, D1 compatibility, migration, recovery and real-data safeguards remain open | HOSTED IMPLEMENTATION NOT TESTED |
 | D-03 | Verify rights, retention, deletion/anonymisation, and PII policy for each real source | Synthetic fixtures permitted; no dataset rights have been established | REAL DATA BLOCKED |
 | D-04 | Establish accountable owner and release acceptance | Requesting user is sponsor; evidence and identifiable release authority remain required | ACCEPTANCE NOT YET GRANTED |

@@ -179,7 +179,7 @@
       "requirement_ids": ["FR-001", "M01"],
       "status": "IN_PROGRESS",
       "blocked_by": ["E-03"],
-      "next_action": "TE-P3-001 records synthetic SQLite schema checks. Confirm existing resource ownership and account no-spend limits; implement authenticated project operations and test a controlled D1 target."
+      "next_action": "TE-P3-002 records synthetic multi-user schema and concurrent-edit checks. Confirm existing resource ownership and account no-spend limits; implement authenticated workspace-scoped operations, bounded jobs and test a controlled D1 target."
     },
     {
       "id": "R1-B16",

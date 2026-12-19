@@ -2,7 +2,7 @@
 
 | ID | Decision or missing evidence | Effect | Status |
 |---|---|---|---|
-| D-01 | Validate the selected target user and primary task | Individual PM and cross-product research selected in ADR-008; customer evidence remains missing | HYPOTHESIS SELECTED; NOT VALIDATED |
+| D-01 | Validate target users and primary tasks | ADR-010 selects multi-user shared workspaces; customer evidence and role workflows remain missing | HYPOTHESIS SELECTED; NOT VALIDATED |
 | D-02 | Implement and verify selected Cloudflare-hosted profile | ADR-009 supersedes local-first hosting; authentication, authorization, D1 compatibility, migration, recovery and real-data safeguards remain open | HOSTED IMPLEMENTATION NOT TESTED |
 | D-03 | Verify rights, retention, deletion/anonymisation, and PII policy for each real source | Synthetic fixtures permitted; no dataset rights have been established | REAL DATA BLOCKED |
 | D-04 | Establish accountable owner and release acceptance | Requesting user is sponsor; evidence and identifiable release authority remain required | ACCEPTANCE NOT YET GRANTED |
