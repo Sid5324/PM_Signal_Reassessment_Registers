@@ -32,6 +32,9 @@ CREATE TABLE pmsig_r1_projects (
 CREATE INDEX pmsig_r1_projects_workspace_archive_updated
   ON pmsig_r1_projects (workspace_id, archived, updated_at, project_id);
 
+CREATE INDEX pmsig_r1_projects_workspace_id
+  ON pmsig_r1_projects (workspace_id, project_id);
+
 CREATE TABLE pmsig_r1_project_products (
   workspace_id TEXT NOT NULL,
   project_id TEXT NOT NULL,

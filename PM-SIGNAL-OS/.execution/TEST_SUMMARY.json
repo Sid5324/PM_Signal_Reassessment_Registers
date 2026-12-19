@@ -93,6 +93,10 @@
       "log": ".execution/logs/cloudflare-project-schema-sqlite-latest.log",
       "status": "PASS"
     },
+    "cloudflare_project_service_sqlite": {
+      "log": ".execution/logs/cloudflare-project-service-sqlite-latest.log",
+      "status": "PASS"
+    },
     "unit_and_type": {
       "log": ".execution/logs/test-latest.log",
       "status": "PASS"

@@ -5,7 +5,7 @@
 - Canonical register: 308 rows; 25 `PARTIALLY_IMPLEMENTED`, 283 `PROPOSED`; no fully evidenced requirement.
 - Release distribution: R1 has 25 partial and 132 proposed rows; R2 59 proposed; R3 61 proposed; R4 31 proposed.
 - Local R1 proof: deterministic TypeScript/React browser flow; synthetic CSV import, provenance, product comparison, manually grouped themes and explicit counter-evidence, search and CSV export; optional synthetic-only browser snapshot; 21 Vitest tests and local browser safety/keyboard checks pass.
-- ADR-009/010 select Cloudflare-hosted, multi-user R1 with a small resource footprint and bounded concurrency. A candidate workspace/project schema passes eight synthetic SQLite tests including two concurrent writers; no live D1 or Cloudflare runtime test has run. Existing PM Intelligence resources were inventoried read-only; their relationship to this project and the account's billing plan are unverified.
+- ADR-009/010 select Cloudflare-hosted, multi-user R1 with a small resource footprint and bounded concurrency. A candidate workspace/project schema passes eight synthetic SQLite tests including two concurrent writers; an internal project service passes seven more synthetic SQLite-backed tests. No live D1 or Cloudflare runtime test has run. Existing PM Intelligence resources were inventoried read-only; their relationship to this project and the account's billing plan are unverified.
 - No PM Signal OS production/real-data persistence, hosted authentication, tenant isolation, customer validation, production deployment, or release acceptance exists.
 
 ## Phase status
@@ -14,7 +14,7 @@ Phases 0-4 are partial. Phases 5-8 are not started. `TASK.md` contains older tes
 
 ## Current batch
 
-`R1-B05`, `R1-B09`, and `R1-B12` through `R1-B27` are complete with partial synthetic evidence. `R1-B28` is in progress: a workspace/project schema has synthetic SQLite evidence; implement and test the Cloudflare application, authenticated membership checks, bounded jobs and controlled D1 integration next. Check budget and blockers first.
+`R1-B05`, `R1-B09`, and `R1-B12` through `R1-B27` are complete with partial synthetic evidence. `R1-B28` is in progress: a workspace/project schema and internal project service have synthetic SQLite evidence; integrate verified identity, build the Cloudflare application and bounded jobs, and test D1 next. Check budget and blockers first.
 
 ADR-008's local-first deployment direction is superseded by ADR-009. The synthetic snapshot is a development artifact; migration, recovery, real-source rights and release evidence remain open.
 

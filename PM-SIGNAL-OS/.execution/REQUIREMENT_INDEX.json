@@ -25,7 +25,7 @@
       "statement": "Create/edit/archive research project",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot; TE-P3-001 (historical); TE-P3-002 (SQLite schema only)"
+      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot; TE-P3-001 (historical); TE-P3-002 (SQLite schema); TE-P3-003 (SQLite service)"
     },
     {
       "decision_ref": "ADR-008",

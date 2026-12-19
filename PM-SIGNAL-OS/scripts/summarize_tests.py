@@ -16,6 +16,7 @@ LOGS = {
     "browser_candidate_themes": "browser-candidate-themes-latest.log",
     "browser_theme_brief": "browser-theme-brief-latest.log",
     "cloudflare_project_schema_sqlite": "cloudflare-project-schema-sqlite-latest.log",
+    "cloudflare_project_service_sqlite": "cloudflare-project-service-sqlite-latest.log",
     "browser_content_safety": "browser-content-safety-latest.log",
     "browser_csv_export": "browser-csv-export-latest.log",
     "browser_correction_history": "browser-correction-history-latest.log",
