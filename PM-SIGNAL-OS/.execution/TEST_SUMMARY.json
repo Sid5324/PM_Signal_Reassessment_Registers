@@ -97,6 +97,10 @@
       "log": ".execution/logs/cloudflare-project-service-sqlite-latest.log",
       "status": "PASS"
     },
+    "cloudflare_synthetic_jobs_sqlite": {
+      "log": ".execution/logs/cloudflare-synthetic-jobs-sqlite-latest.log",
+      "status": "PASS"
+    },
     "unit_and_type": {
       "log": ".execution/logs/test-latest.log",
       "status": "PASS"

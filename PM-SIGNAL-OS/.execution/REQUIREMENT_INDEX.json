@@ -81,7 +81,7 @@
       "statement": "Import job status and error detail",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/005: local UI, smoke and synthetic failure-path browser evidence (13 total Vitest tests)"
+      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/005: local UI, smoke and synthetic failure-path browser evidence (13 total Vitest tests); TE-P3-004 (synthetic jobs only)"
     },
     {
       "decision_ref": "ADR-006",
@@ -4085,7 +4085,7 @@
       "statement": "Ingestion failures must be visible and recoverable.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-005: synthetic browser oversized/malformed-file errors (13 total Vitest tests)"
+      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-005: synthetic browser oversized/malformed-file errors (13 total Vitest tests); TE-P3-004 (synthetic jobs only)"
     },
     {
       "decision_ref": "",

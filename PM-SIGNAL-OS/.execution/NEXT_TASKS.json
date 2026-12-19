@@ -179,7 +179,7 @@
       "requirement_ids": ["FR-001", "M01"],
       "status": "IN_PROGRESS",
       "blocked_by": ["E-03"],
-      "next_action": "TE-P3-002/003 record synthetic multi-user schema and internal project service checks. Integrate verified identity, implement bounded jobs, confirm existing resource ownership and account no-spend limits, and test a controlled D1 target."
+      "next_action": "TE-P3-002/003/004 record synthetic multi-user schema, project service and bounded-job checks. Integrate verified identity, safe real-job dispatch and recovery, confirm existing resource ownership and account no-spend limits, and test a controlled D1 target."
     },
     {
       "id": "R1-B16",
