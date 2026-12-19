@@ -20,8 +20,8 @@ beforeEach(() => {
   sqlite.exec("PRAGMA foreign_keys = ON");
   sqlite.exec(readFileSync(new URL("../migrations/0001_project_context.sql", import.meta.url), "utf8"));
   const now = "2026-12-19T00:00:00.000Z";
-  for (const workspace of ["ws-a", "ws-b"]) sqlite.prepare("INSERT INTO pmsig_r1_workspaces VALUES (?,?,?)").run(workspace, workspace, now);
-  const member = sqlite.prepare("INSERT INTO pmsig_r1_memberships VALUES (?,?,?,?)");
+  for (const workspace of ["ws-a", "ws-b"]) sqlite.prepare("INSERT INTO pmsig_r1_workspaces (workspace_id,name,created_at) VALUES (?,?,?)").run(workspace, workspace, now);
+  const member = sqlite.prepare("INSERT INTO pmsig_r1_memberships (workspace_id,user_id,role,active) VALUES (?,?,?,?)");
   member.run("ws-a", "alice", "owner", 1);
   member.run("ws-a", "bob", "editor", 1);
   member.run("ws-a", "viewer", "viewer", 1);

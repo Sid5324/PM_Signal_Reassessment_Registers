@@ -13,7 +13,7 @@ Use one coherent Cloudflare-hosted application where practical; do not create an
 - A verified server-side identity has membership in zero or more workspaces. A workspace contains projects; each project and child record remains scoped to its workspace.
 - Candidate roles are owner, editor and viewer. Membership creation, revocation and role changes require a verified owner; preserve at least one active owner by an atomic, tested server-side operation. Owners manage workspace membership, editors can modify project work, and viewers have read-only access. All actions, exports, jobs and downloads need explicit authorization rules.
 - Server handlers must authorize every read and write, including background jobs at execution time where appropriate. No access is granted merely by knowing an identifier. Use bound query parameters, explicit membership checks and negative tests for cross-workspace, revoked and insufficient-role requests.
-- The development schema contains workspace-scoped foreign keys and memberships, but no identity provider, session verification, API, enforced row-level security, invitation workflow or membership-management logic. SQL constraints cannot themselves enforce end-user authorization.
+- The development foundation now includes a private-pilot Cloudflare Access assertion adapter, workspace/member/project APIs and workspace-scoped SQL. They are tested with synthetic signed assertions and SQLite, not live Access or D1. There is no verified invitation/consent or account re-linking workflow, enforced database row-level security, production identity provisioning or complete membership lifecycle. SQL constraints cannot themselves enforce end-user authorization.
 
 ## Simultaneous work and jobs
 

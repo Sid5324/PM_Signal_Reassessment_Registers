@@ -4,7 +4,8 @@
 CREATE TABLE pmsig_r1_workspaces (
   workspace_id TEXT PRIMARY KEY NOT NULL CHECK (length(workspace_id) BETWEEN 1 AND 128),
   name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 120),
-  created_at TEXT NOT NULL CHECK (length(created_at) = 24)
+  created_at TEXT NOT NULL CHECK (length(created_at) = 24),
+  creation_nonce TEXT UNIQUE CHECK (creation_nonce IS NULL OR length(creation_nonce) BETWEEN 1 AND 128)
 );
 
 CREATE TABLE pmsig_r1_memberships (
@@ -12,6 +13,7 @@ CREATE TABLE pmsig_r1_memberships (
   user_id TEXT NOT NULL CHECK (length(user_id) BETWEEN 1 AND 128),
   role TEXT NOT NULL CHECK (role IN ('owner', 'editor', 'viewer')),
   active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+  revision INTEGER NOT NULL DEFAULT 0 CHECK (revision >= 0),
   PRIMARY KEY (workspace_id, user_id),
   FOREIGN KEY (workspace_id) REFERENCES pmsig_r1_workspaces (workspace_id) ON DELETE RESTRICT
 );

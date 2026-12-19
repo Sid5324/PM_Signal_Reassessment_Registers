@@ -7,8 +7,8 @@
       "R4": 31
     },
     "by_status": {
-      "PARTIALLY_IMPLEMENTED": 25,
-      "PROPOSED": 283
+      "PARTIALLY_IMPLEMENTED": 29,
+      "PROPOSED": 279
     },
     "total": 308
   },
@@ -17,7 +17,7 @@
       "decision_ref": "",
       "evidence_status": "PARTIAL",
       "id": "FR-001",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local research-question capture and opt-in synthetic snapshot",
+      "implementation_destination": "12_IMPLEMENTATION/R1/TBD; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local research-question capture and opt-in synthetic snapshot; 12_IMPLEMENTATION/cloudflare-r1-foundation/src/project-api.mjs",
       "module_id": "M01",
       "parent_id": "",
       "priority": "P0",
@@ -25,7 +25,7 @@
       "statement": "Create/edit/archive research project",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot; TE-P3-001 (historical); TE-P3-002 (SQLite schema); TE-P3-003 (SQLite service)"
+      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot; TE-P3-001 (historical); TE-P3-002 (SQLite schema); TE-P3-003 (SQLite service); TE-P3-006; TE-P3-007"
     },
     {
       "decision_ref": "ADR-008",
@@ -81,7 +81,7 @@
       "statement": "Import job status and error detail",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/005: local UI, smoke and synthetic failure-path browser evidence (13 total Vitest tests); TE-P3-004 (synthetic jobs only)"
+      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/005: local UI, smoke and synthetic failure-path browser evidence (13 total Vitest tests); TE-P3-004 (synthetic jobs only); TE-P3-005 (synthetic jobs only)"
     },
     {
       "decision_ref": "ADR-006",
@@ -252,18 +252,18 @@
       "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-010",
+      "evidence_status": "PARTIAL",
       "id": "M01",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/cloudflare-r1-foundation/src/workspace-service.mjs; src/project-service.mjs",
       "module_id": "M01",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Provide Research projects capability: Research objectives; scope; templates; history; saved investigations.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Create a project and recover its research question and history"
+      "verification_method": "TE-P3-006; TE-P3-007 synthetic workspace and project API tests"
     },
     {
       "decision_ref": "",
@@ -2422,18 +2422,18 @@
       "verification_method": "Define input contract, permission, success/error states and a fixture before implementation."
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-010",
+      "evidence_status": "PARTIAL",
       "id": "M22",
-      "implementation_destination": "12_IMPLEMENTATION/R4/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/cloudflare-r1-foundation/src/membership-service.mjs; src/membership-api.mjs",
       "module_id": "M22",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R4",
       "statement": "Provide Collaboration capability: Members; roles; shared research; comments; approvals; activity.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Cross-tenant access denied; approval actor recorded"
+      "verification_method": "TE-P3-006; TE-P3-007 synthetic multi-user membership tests"
     },
     {
       "decision_ref": "",
@@ -2632,18 +2632,18 @@
       "verification_method": "Define input contract, permission, success/error states and a fixture before implementation."
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-010",
+      "evidence_status": "PARTIAL",
       "id": "M24",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/cloudflare-r1-foundation/src/access-identity.mjs; src/worker.mjs",
       "module_id": "M24",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Provide Platform administration capability: Auth; isolation; settings; export/delete; keys; backups; flags; quotas.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Restore test and tenant isolation; no key exposure"
+      "verification_method": "TE-P3-006; TE-P3-007 synthetic signed identity and workspace tests"
     },
     {
       "decision_ref": "",
@@ -4085,21 +4085,21 @@
       "statement": "Ingestion failures must be visible and recoverable.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-005: synthetic browser oversized/malformed-file errors (13 total Vitest tests); TE-P3-004 (synthetic jobs only)"
+      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-005: synthetic browser oversized/malformed-file errors (13 total Vitest tests); TE-P3-004 (synthetic jobs only); TE-P3-005 (synthetic jobs only)"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-010",
+      "evidence_status": "PARTIAL",
       "id": "NFR-003",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/cloudflare-r1-foundation/src/access-identity.mjs; src/project-api.mjs",
       "module_id": "CROSS_CUTTING",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Secrets server-side only; uploaded files validated; no public access to private projects by default.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Measured or executed test/inspection TBD"
+      "verification_method": "TE-P3-006 synthetic signed authentication and scoped API tests"
     },
     {
       "decision_ref": "ADR-006",

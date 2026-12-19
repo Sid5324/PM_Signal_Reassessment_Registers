@@ -1,8 +1,8 @@
 # Checkpoint - 2026-12-19
 
 ## Verified state
-- Requirements: 308 total; 25 partial; 283 proposed.
-- Test-log summary: 26/26 fixed checks passed.
+- Requirements: 308 total; 29 partial; 279 proposed.
+- Test-log summary: 28/28 fixed checks passed.
 
 ## Active batch
 # Active Batch: R1-B28 - Cloudflare-hosted Project Foundation
@@ -13,13 +13,13 @@ Requirements: `FR-001`, `FR-002`, `M01`; partial synthetic schema evidence only.
 
 ## Outcome
 
-`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides candidate workspace/project schemas, an internal role-checked project service, and a synthetic-only bounded job ledger/runner. Eight schema, seven project-service and nine job tests pass against SQLite, recorded as `TE-P3-002/003/004`. They are not live D1 tests, a verified identity adapter, HTTP authorization, a real job executor or a hosted workflow.
+`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a private-pilot Access assertion adapter, workspace/member/project APIs, and a synthetic-only job ledger with recovery. Fifty-nine Node tests and eight Python SQLite tests pass with synthetic data, recorded as `TE-P3-005/006/007`. They are not live Access/D1 tests, a real job executor, spending controls or a hosted release.
 
 ADR-009/010 select Cloudflare hosting, multi-user workspaces and bounded concurrency. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation. The user's meaning of “MCB” remains to be clarified.
 
 ## Next batch
 
-Continue R1-B28: integrate verified identity and HTTP authorization, implement safe real-job dispatch, cancellation and recovery with budget controls, confirm the intended Cloudflare target and plan, then execute isolated synthetic D1 tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
+Continue R1-B28: implement request/usage controls, invitation and identity re-linking, and safe real-job dispatch/recovery. Confirm the intended Cloudflare target and plan, then execute isolated synthetic D1/Access tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
 
 ## Open blockers
 # Open Blockers and Decisions
@@ -27,7 +27,7 @@ Continue R1-B28: integrate verified identity and HTTP authorization, implement s
 | ID | Decision or missing evidence | Effect | Status |
 |---|---|---|---|
 | D-01 | Validate target users and primary tasks | ADR-010 selects multi-user shared workspaces; customer evidence and role workflows remain missing | HYPOTHESIS SELECTED; NOT VALIDATED |
-| D-02 | Implement and verify selected Cloudflare-hosted profile | ADR-009 supersedes local-first hosting; authentication, authorization, D1 compatibility, migration, recovery and real-data safeguards remain open | HOSTED IMPLEMENTATION NOT TESTED |
+| D-02 | Implement and verify selected Cloudflare-hosted profile | Synthetic Access, workspace/project API and job-recovery fixtures pass; live Access, D1 compatibility, migration, production recovery and real-data safeguards remain open | SYNTHETIC ONLY; HOSTED RUNTIME NOT TESTED |
 | D-03 | Verify rights, retention, deletion/anonymisation, and PII policy for each real source | Synthetic fixtures permitted; no dataset rights have been established | REAL DATA BLOCKED |
 | D-04 | Establish accountable owner and release acceptance | Requesting user is sponsor; evidence and identifiable release authority remain required | ACCEPTANCE NOT YET GRANTED |
 | E-01 | Customer/task validation | Product value and scope remain unvalidated | NOT TESTED |

@@ -22,7 +22,7 @@ def seed(db):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA.read_text(encoding="utf-8"))
     for workspace in ("ws-a", "ws-b"):
-        db.execute("INSERT INTO pmsig_r1_workspaces VALUES (?,?,?)", (workspace, workspace, NOW))
+        db.execute("INSERT INTO pmsig_r1_workspaces (workspace_id,name,created_at) VALUES (?,?,?)", (workspace, workspace, NOW))
     db.executemany("INSERT INTO pmsig_r1_memberships (workspace_id,user_id,role,active) VALUES (?,?,?,?)", [
         ("ws-a", "alice", "owner", 1), ("ws-a", "bob", "editor", 1),
         ("ws-a", "visitor", "viewer", 1), ("ws-a", "revoked", "editor", 0),
@@ -69,7 +69,7 @@ class ProjectSchemaTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("UPDATE pmsig_r1_projects SET archived=2 WHERE project_id=?", ("p1",))
         with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute("INSERT INTO pmsig_r1_memberships VALUES (?,?,?,?)", ("ws-a", "x", "admin", 1))
+            self.db.execute("INSERT INTO pmsig_r1_memberships (workspace_id,user_id,role,active) VALUES (?,?,?,?)", ("ws-a", "x", "admin", 1))
 
     def test_three_product_slots_and_normalized_uniqueness(self):
         for slot, name in enumerate(("atlas", "nova", "orbit"), 1):

@@ -89,6 +89,14 @@
       "log": ".execution/logs/build-latest.log",
       "status": "PASS"
     },
+    "cloudflare_foundation_audit": {
+      "log": ".execution/logs/cloudflare-foundation-audit-latest.log",
+      "status": "PASS"
+    },
+    "cloudflare_foundation_node": {
+      "log": ".execution/logs/cloudflare-foundation-node-latest.log",
+      "status": "PASS"
+    },
     "cloudflare_project_schema_sqlite": {
       "log": ".execution/logs/cloudflare-project-schema-sqlite-latest.log",
       "status": "PASS"
