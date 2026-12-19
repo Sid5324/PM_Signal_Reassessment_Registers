@@ -1,0 +1,18 @@
+original_id,requirement,original_priority,destination,status
+FR-001,Create/edit/archive research project,P0,01 R1,Retained in proposed scope; not tested
+FR-002,Add/remove up to 3 competitor apps,P0,08 R1,Retained in proposed scope; not tested
+FR-003,CSV upload and column mapping,P0,02 R1,Retained in proposed scope; not tested
+FR-004,Source connector interface,P0,02 R1,Retained in proposed scope; not tested
+FR-005,Import job status and error detail,P0,02/21 R1,Retained in proposed scope; not tested
+FR-006,Canonical signal storage,P0,02/03 R1,Retained in proposed scope; not tested
+FR-007,Search and filters,P0,04 R1,Retained in proposed scope; not tested
+FR-008,Record provenance/detail view,P0,03/10 R1,Retained in proposed scope; not tested
+FR-009,Intent classification,P1,05 R1,Retained in proposed scope; not tested
+FR-010,Candidate theme clustering,P1,12 R1,Retained in proposed scope; not tested
+FR-011,Human correction of labels/membership,P1,04/12 R1,Retained in proposed scope; not tested
+FR-012,Cross-product theme comparison,P1,08/12 R1,Retained in proposed scope; not tested
+FR-013,Opportunity brief creation,P1,13/17 R1,Retained in proposed scope; not tested
+FR-014,Markdown/CSV export,P1,17 R1,Retained in proposed scope; not tested
+FR-015,Saved filters,P2,04 R1,Retained in proposed scope; not tested
+FR-016,Release/changelog monitoring,P2,09 R2,Retained in proposed scope; not tested
+FR-017,Scheduled refresh and alerts,P2,19/21 R4,Retained in proposed scope; not tested

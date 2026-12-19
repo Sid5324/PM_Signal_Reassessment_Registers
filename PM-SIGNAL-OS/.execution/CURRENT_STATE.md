@@ -1,0 +1,20 @@
+# Current State
+
+## Verified baseline
+
+- Canonical register: 308 rows; 17 `PARTIALLY_IMPLEMENTED`, 291 `PROPOSED`; no fully evidenced requirement.
+- Release distribution: R1 has 17 partial and 140 proposed rows; R2 59 proposed; R3 61 proposed; R4 31 proposed.
+- Local R1 proof: deterministic TypeScript/React browser flow; CSV selection or paste; synthetic-only session memory; 16 Vitest tests; browser smoke, ingestion-safety, content-safety, correction-history, export-boundary, candidate-evidence, and initial axe checks pass.
+- No persistence, hosted authentication, tenant isolation, real-data evidence, customer validation, production deployment, or release acceptance exists.
+
+## Phase status
+
+Phases 0-4 are partial. Phases 5-8 are not started. `TASK.md` contains older test-count and UI wording; use the canonical register, test evidence, and Phase reports for current verified status.
+
+## Current batch
+
+`R1-B05`, `R1-B09`, `R1-B12`, `R1-B13` and `R1-B16` are complete with partial synthetic evidence. `R1-B14 - Keyboard-only candidate and export flow` is the next unblocked candidate; it has not started.
+
+## Read next
+
+Read `AGENTS.md`, `SESSION_BUDGET.md`, `ACTIVE_BATCH.md`, then the requirement rows and implementation files listed there. Consult original inputs only for a conflict or missing requirement.

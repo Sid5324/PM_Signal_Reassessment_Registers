@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "R1-B05",
+      "title": "Source ingestion and validation hardening",
+      "release": "R1",
+      "requirement_ids": ["FR-003", "FR-005", "M02", "M02-F01", "NFR-002"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Evidence recorded as TE-P2-005; select the next batch only after checking the current manual budget."
+    },
+    {
+      "id": "F01",
+      "title": "Consolidated product decision request",
+      "release": "FOUNDATION",
+      "requirement_ids": [],
+      "status": "BLOCKED",
+      "blocked_by": ["D-01", "D-02", "D-03", "D-04"],
+      "next_action": "Request explicit user decisions; do not assume the recommended hosted profile."
+    },
+    {
+      "id": "R1-B06",
+      "title": "Canonical signal management",
+      "release": "R1",
+      "requirement_ids": ["FR-006", "FR-008", "M03", "M10"],
+      "status": "READY_AFTER_ACTIVE_BATCH",
+      "blocked_by": ["D-03"],
+      "next_action": "Choose a reversible local boundary or obtain approved persistence/retention decisions."
+    },
+    {
+      "id": "R1-B09",
+      "title": "Correction history visibility",
+      "release": "R1",
+      "requirement_ids": ["FR-009", "FR-011", "M10"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-007; retain the session-only boundary and do not claim durable audit history."
+    },
+    {
+      "id": "R1-B12",
+      "title": "Deterministic Markdown export boundary",
+      "release": "R1",
+      "requirement_ids": ["FR-013", "FR-014", "M10"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-008; retain the local-only boundary and do not represent it as CSV export or a durable report repository."
+    },
+    {
+      "id": "R1-B13",
+      "title": "Candidate brief evidence drill-down",
+      "release": "R1",
+      "requirement_ids": ["FR-013", "M10"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-009; retain generated evidence IDs only and do not claim a durable repository."
+    },
+    {
+      "id": "R1-B14",
+      "title": "Keyboard-only candidate and export flow",
+      "release": "R1",
+      "requirement_ids": ["FR-013", "FR-014", "NFR-004"],
+      "status": "READY_AFTER_ACTIVE_BATCH",
+      "blocked_by": [],
+      "next_action": "Add a narrow synthetic browser keyboard path through candidate detail and Markdown download; retain manual screen-reader, zoom and full accessibility verification as NOT TESTED."
+    },
+    {
+      "id": "R1-B16",
+      "title": "Accessibility and security validation",
+      "release": "R1",
+      "requirement_ids": ["NFR-004", "NFR-005"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Run manual keyboard, zoom, reduced-motion and hostile-content cases; retain the local-only boundary."
+    }
+  ]
+}

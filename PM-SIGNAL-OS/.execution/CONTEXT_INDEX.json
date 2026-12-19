@@ -1,0 +1,112 @@
+{
+  "contexts": [
+    {
+      "level": "L0",
+      "path": "AGENTS.md",
+      "purpose": "Permanent execution, safety, and evidence rules."
+    },
+    {
+      "level": "L1",
+      "path": ".execution/CURRENT_STATE.md",
+      "purpose": "Verified phase state and current batch."
+    },
+    {
+      "level": "L1",
+      "path": ".execution/SESSION_BUDGET.md",
+      "purpose": "Manual quota checkpoint and stopping rule."
+    },
+    {
+      "level": "L2",
+      "path": ".execution/ACTIVE_BATCH.md",
+      "purpose": "Current requirement slice and acceptance evidence."
+    },
+    {
+      "level": "L2",
+      "path": ".execution/BLOCKERS.md",
+      "purpose": "Human decisions and evidence gates."
+    },
+    {
+      "level": "L3",
+      "path": "02_PRODUCT/REQUIREMENTS_REGISTER.csv",
+      "purpose": "Canonical requirement status and evidence destinations."
+    },
+    {
+      "level": "L3",
+      "path": "02_PRODUCT/TRACEABILITY_MATRIX.csv",
+      "purpose": "Requirement-to-implementation and test mapping."
+    },
+    {
+      "level": "L4",
+      "path": "DECISIONS.md",
+      "purpose": "Approved and provisional architecture choices."
+    },
+    {
+      "level": "L4",
+      "path": "07_SECURITY_GOVERNANCE/RISK_REGISTER.md",
+      "purpose": "Relevant privacy, security, and rights risks."
+    },
+    {
+      "level": "L4",
+      "path": "08_TESTING_EVALUATION/TEST_EVIDENCE_REGISTER.md",
+      "purpose": "Executed test evidence and limitations."
+    },
+    {
+      "level": "L5",
+      "path": "00_INPUT_REFERENCE/",
+      "purpose": "Immutable originals; consult only for conflicts or gaps."
+    }
+  ],
+  "generated_from": [
+    "02_PRODUCT/REQUIREMENTS_REGISTER.csv",
+    "02_PRODUCT/TRACEABILITY_MATRIX.csv"
+  ],
+  "module_counts": {
+    "CROSS_CUTTING": 8,
+    "M01": 8,
+    "M02": 11,
+    "M02; M03": 3,
+    "M02; M21": 1,
+    "M03": 9,
+    "M03; M10": 1,
+    "M04": 9,
+    "M04; M10": 1,
+    "M04; M12": 2,
+    "M05": 10,
+    "M05; M12": 1,
+    "M06": 7,
+    "M07": 6,
+    "M08": 9,
+    "M08; M12": 2,
+    "M09": 7,
+    "M10": 8,
+    "M11": 6,
+    "M12": 10,
+    "M13": 7,
+    "M13; M17": 2,
+    "M14": 7,
+    "M15": 7,
+    "M16": 8,
+    "M17": 11,
+    "M18": 7,
+    "M19": 7,
+    "M19; M21": 1,
+    "M20": 7,
+    "M21": 8,
+    "M22": 7,
+    "M23": 8,
+    "M24": 9,
+    "M25": 4,
+    "M26": 8,
+    "M27": 9,
+    "M28": 7,
+    "M29": 8,
+    "M30": 8,
+    "M31": 8,
+    "M32": 9,
+    "M33": 8,
+    "M34": 8,
+    "M35": 9,
+    "M36": 7
+  },
+  "schema_version": 1
+}

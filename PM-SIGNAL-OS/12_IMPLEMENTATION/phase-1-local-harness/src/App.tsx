@@ -1,0 +1,278 @@
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  InMemoryEvidenceStore,
+  MAX_IMPORT_BYTES,
+  correctIntent,
+  createOpportunityBrief,
+  exportBriefMarkdown,
+  importCsv,
+  inspectCsvHeaders,
+  summariseByIntent,
+  type ImportResult,
+  type Intent,
+  type Signal,
+  type SourceRights,
+} from "./core.js";
+
+const SAMPLE = "product,comment,id,date,rating\nAtlas,Please add CSV export,a-1,2026-12-01,5\nAtlas,The import is slow,a-2,2026-12-02,2\nNova,Please add CSV export,a-1,2026-12-01,5\nNova,,a-3,2026-12-03,4";
+const targets = ["", "product", "text", "external_id", "occurred_at", "rating"] as const;
+const intents: readonly Intent[] = ["complaint", "feature_request", "praise", "question", "comparison", "other", "unknown"];
+const blockedMappingKeys = new Set(["__proto__", "constructor", "prototype"]);
+
+function preferredTarget(header: string): string {
+  const normalized = header.toLowerCase();
+  if (normalized === "product") return "product";
+  if (["comment", "text", "review"].includes(normalized)) return "text";
+  if (["id", "external_id"].includes(normalized)) return "external_id";
+  if (["date", "occurred_at"].includes(normalized)) return "occurred_at";
+  if (normalized === "rating") return "rating";
+  return "";
+}
+
+function isBlockedMappingKey(header: string): boolean {
+  return blockedMappingKeys.has(header.toLowerCase());
+}
+
+function suggestedMapping(headers: readonly string[]): Record<string, string> {
+  const next = Object.create(null) as Record<string, string>;
+  for (const header of headers) {
+    if (!isBlockedMappingKey(header)) {
+      const target = preferredTarget(header);
+      if (target) next[header] = target;
+    }
+  }
+  return next;
+}
+
+export function App() {
+  const store = useRef(new InMemoryEvidenceStore());
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const questionRef = useRef<HTMLTextAreaElement>(null);
+  const [question, setQuestion] = useState("Which recurring product problems have evidence across products?");
+  const [sourceRights, setSourceRights] = useState<SourceRights>("unknown");
+  const [csv, setCsv] = useState("");
+  const [mapping, setMapping] = useState<Record<string, string>>(() => Object.create(null) as Record<string, string>);
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [records, setRecords] = useState<readonly Signal[]>([]);
+  const [message, setMessage] = useState("Choose a permitted source class to begin.");
+  const [messageIsError, setMessageIsError] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const headers = useMemo(() => { try { return inspectCsvHeaders(csv); } catch { return []; } }, [csv]);
+  const summary = useMemo(() => summariseByIntent(records), [records]);
+  const candidateIntent = summary[0]?.intent ?? "unknown";
+  const brief = useMemo(() => createOpportunityBrief(records, candidateIntent), [records, candidateIntent]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (deleteOpen && !dialog.open) dialog.showModal();
+    if (!deleteOpen && dialog.open) dialog.close();
+  }, [deleteOpen]);
+
+  function announce(nextMessage: string, isError = false) {
+    setMessage(nextMessage);
+    setMessageIsError(isError);
+  }
+
+  function stageCsv(nextCsv: string) {
+    setCsv(nextCsv);
+    setResult(null);
+    try {
+      setMapping(suggestedMapping(inspectCsvHeaders(nextCsv)));
+    } catch {
+      setMapping(Object.create(null) as Record<string, string>);
+    }
+  }
+
+  function loadDemo() {
+    stageCsv(SAMPLE);
+    setSourceRights("synthetic");
+    announce("Synthetic demonstration loaded. Review the mapping before validation.");
+  }
+
+  async function chooseFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.item(0);
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      announce(`Selected file exceeds the ${MAX_IMPORT_BYTES} byte local limit.`, true);
+      event.currentTarget.value = "";
+      return;
+    }
+    try {
+      stageCsv(await file.text());
+      announce(`${file.name} staged in this browser session. Confirm source rights before import.`);
+    } catch {
+      announce("The selected file could not be read in this browser session.", true);
+    }
+  }
+
+  function updateMapping(header: string, target: string) {
+    if (isBlockedMappingKey(header)) return;
+    setMapping((current) => {
+      const next = Object.create(null) as Record<string, string>;
+      for (const [existingHeader, existingTarget] of Object.entries(current)) next[existingHeader] = existingTarget;
+      next[header] = target;
+      return next;
+    });
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (question.trim().length === 0) {
+      announce("A research question is required.", true);
+      questionRef.current?.focus();
+      return;
+    }
+    const columnMap: Record<string, string> = Object.create(null) as Record<string, string>;
+    for (const header of headers) {
+      const target = isBlockedMappingKey(header) ? "" : (mapping[header] ?? preferredTarget(header));
+      if (target) columnMap[header] = target;
+    }
+    try {
+      const next = await importCsv({
+        workspaceId: "local_r1",
+        source: { id: "source_demo", label: "Local declared source", rights: sourceRights, capturedAt: new Date().toISOString() },
+        csv,
+        columnMap,
+        budget: { remainingImportOperations: 1, remainingWrites: 100 },
+      }, new Date().toISOString());
+      setResult(next);
+      if (next.state === "succeeded") {
+        store.current.addSignals("local_r1", next.records);
+        setRecords(next.records);
+        if (next.records[0]) store.current.createClaim("local_r1", "claim_demo", [next.records[0].id]);
+        announce(`Import complete: ${next.summary.acceptedRows} accepted, ${next.summary.invalidRows} invalid, ${next.summary.duplicateRows} duplicates.`);
+      } else {
+        announce(next.reason, true);
+      }
+    } catch (error) {
+      announce(error instanceof Error ? error.message : "Import could not be validated.", true);
+    }
+  }
+
+  function downloadBrief() {
+    const url = URL.createObjectURL(new Blob([exportBriefMarkdown(brief)], { type: "text/markdown;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "pm-signal-candidate-brief.md";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function deleteSource() {
+    const removed = store.current.deleteSource("local_r1", "source_demo");
+    setRecords([]);
+    setDeleteOpen(false);
+    announce(`Source removed locally. ${removed.length} signals removed; linked claim is stale.`);
+  }
+
+  function updateIntent(record: Signal, nextIntent: Intent) {
+    if (record.effectiveIntent === nextIntent) return;
+    setRecords((current) => current.map((signal) => signal.id === record.id
+      ? correctIntent(signal, "local_user", new Date().toISOString(), nextIntent)
+      : signal));
+    announce(`Intent corrected locally from ${record.effectiveIntent.replaceAll("_", " ")} to ${nextIntent.replaceAll("_", " ")}. History is shown in the ledger.`);
+  }
+
+  return <div className="app-shell">
+    <a className="skip-link" href="#main">Skip to workspace</a>
+    <header>
+      <p className="eyebrow">PM SIGNAL / LOCAL EVIDENCE DESK</p>
+      <h1>Make the evidence inspectable.</h1>
+      <p className="lede">A no-network, no-model local proof. Candidate findings are never decisions.</p>
+    </header>
+    <main id="main">
+      <section className="note" aria-label="Local data boundary"><strong>Local-only boundary</strong><span>Session memory only. No cloud sync, external source, or model inference.</span></section>
+      <form onSubmit={submit} className="import-grid">
+        <section className="panel">
+          <p className="step">01 / frame</p>
+          <label htmlFor="question">Research question</label>
+          <textarea ref={questionRef} id="question" value={question} onChange={(event) => setQuestion(event.target.value)} aria-invalid={question.trim().length === 0 || undefined} aria-describedby="question-help" rows={3} />
+          <p id="question-help" className="helper">Required. This stays in session memory and frames the local review.</p>
+          <label htmlFor="rights">Source rights</label>
+          <select id="rights" value={sourceRights} onChange={(event) => setSourceRights(event.target.value as SourceRights)}>
+            <option value="unknown">Not confirmed - import blocked</option>
+            <option value="synthetic">Synthetic demonstration</option>
+            <option value="authorized">I am authorised to process this local CSV</option>
+          </select>
+          <button type="button" className="quiet" onClick={loadDemo}>Load demonstration CSV</button>
+        </section>
+        <section className="panel">
+          <p className="step">02 / map</p>
+          <label htmlFor="csv-file">Use local CSV file</label>
+          <input id="csv-file" type="file" accept=".csv,text/csv" onChange={chooseFile} aria-describedby="csv-file-help" />
+          <p id="csv-file-help" className="helper">Maximum {MAX_IMPORT_BYTES} bytes. The browser reads the selected file; no path or file content is sent to a service.</p>
+          <label htmlFor="csv">CSV text</label>
+          <textarea id="csv" value={csv} onChange={(event) => { setCsv(event.target.value); setResult(null); }} placeholder="Paste authorised CSV text or select a local CSV." aria-describedby="csv-file-help" rows={8} />
+          {headers.length > 0 && <fieldset>
+            <legend>Column mapping</legend>
+            {headers.map((header) => {
+              const blocked = isBlockedMappingKey(header);
+              return <label className="mapping" key={header}>
+                <span>{header}{blocked ? " (blocked key)" : ""}</span>
+                <select value={blocked ? "" : (mapping[header] ?? preferredTarget(header))} disabled={blocked} onChange={(event) => updateMapping(header, event.target.value)}>
+                  {targets.map((target) => <option key={target} value={target}>{target || "Ignore"}</option>)}
+                </select>
+              </label>;
+            })}
+          </fieldset>}
+          <button type="submit" disabled={sourceRights === "unknown" || !csv}>Validate and import locally</button>
+        </section>
+      </form>
+      <p className={`status${messageIsError ? " status-error" : ""}`} role={messageIsError ? "alert" : "status"}>{message}</p>
+      {result && <section className="result panel" aria-labelledby="result-title">
+        <p className="step">03 / inspect</p>
+        <h2 id="result-title">Import result: {result.state.replaceAll("_", " ")}</h2>
+        <dl><div><dt>Accepted</dt><dd>{result.summary.acceptedRows}</dd></div><div><dt>Invalid</dt><dd>{result.summary.invalidRows}</dd></div><div><dt>Duplicate</dt><dd>{result.summary.duplicateRows}</dd></div></dl>
+        {result.issues.length > 0 && <ul className="issues">{result.issues.map((issue, index) => <li key={`${issue.row}-${index}`}>Row {issue.row}: {issue.message}</li>)}</ul>}
+      </section>}
+      {records.length > 0 && <section className="workspace">
+        <section className="panel">
+          <p className="step">04 / evidence</p>
+          <h2>Signal ledger</h2>
+          <div className="ledger">{records.map((record) => <article key={record.id}>
+            <p className="tag">{record.product} - row {record.provenance.inputRow}</p>
+            <p>{record.text}</p>
+            <label>Intent <select value={record.effectiveIntent} onChange={(event) => updateIntent(record, event.target.value as Intent)}>{intents.map((intent) => <option key={intent}>{intent}</option>)}</select></label>
+            <small>Rule-based suggestion: {record.modelIntent}</small>
+            {record.corrections.length > 0 && <ol className="correction-history" aria-label={`Correction history for ${record.product} row ${record.provenance.inputRow}`}>{record.corrections.map((correction, index) => <li key={`${correction.at}-${index}`}><span>Corrected from {correction.from.replaceAll("_", " ")} to {correction.to.replaceAll("_", " ")}.</span><small>Local session record: {correction.at.slice(0, 19).replace("T", " ")} UTC</small></li>)}</ol>}
+          </article>)}</div>
+        </section>
+        <section className="panel candidate-panel" aria-labelledby="candidate-title">
+          <p className="step">05 / candidate</p>
+          <h2 id="candidate-title">{brief.title}</h2>
+          <p>{brief.scope}</p>
+          <ul>{summary.map((item) => <li key={item.intent}><strong>{item.intent.replaceAll("_", " ")}</strong>: {item.count} / {item.denominator}</li>)}</ul>
+          <div className="candidate-details">
+            <section aria-labelledby="supporting-evidence-heading">
+              <h3 id="supporting-evidence-heading">Supporting evidence identifiers</h3>
+              {brief.evidenceIds.length > 0
+                ? <ul aria-labelledby="supporting-evidence-heading">{brief.evidenceIds.map((evidenceId) => <li key={evidenceId}><code>{evidenceId}</code></li>)}</ul>
+                : <p className="candidate-empty">No supporting evidence identifiers for this candidate scope.</p>}
+            </section>
+            <section aria-labelledby="counter-evidence-heading">
+              <h3 id="counter-evidence-heading">Counter-evidence identifiers</h3>
+              {brief.counterEvidenceIds.length > 0
+                ? <ul aria-labelledby="counter-evidence-heading">{brief.counterEvidenceIds.map((evidenceId) => <li key={evidenceId}><code>{evidenceId}</code></li>)}</ul>
+                : <p className="candidate-empty">No counter-evidence identifiers for this candidate scope.</p>}
+            </section>
+            <section aria-labelledby="candidate-limitations-heading">
+              <h3 id="candidate-limitations-heading">Limitations</h3>
+              <ul aria-labelledby="candidate-limitations-heading">{brief.limitations.map((limitation) => <li className="limitation" key={limitation}>{limitation}</li>)}</ul>
+            </section>
+          </div>
+          <button type="button" onClick={downloadBrief}>Download Markdown brief</button>
+          <button type="button" className="danger" onClick={() => setDeleteOpen(true)}>Delete declared source</button>
+        </section>
+      </section>}
+      <dialog ref={dialogRef} className="dialog" aria-labelledby="delete-title" aria-describedby="delete-description" onCancel={(event) => { event.preventDefault(); setDeleteOpen(false); }} onClose={() => setDeleteOpen(false)}>
+        <div className="dialog-card">
+          <h2 id="delete-title">Remove this local source?</h2>
+          <p id="delete-description">This removes session signals and marks a linked claim stale. This cannot be undone in the current session.</p>
+          <button type="button" className="danger" onClick={deleteSource}>Remove source</button>
+          <button type="button" className="quiet" autoFocus onClick={() => setDeleteOpen(false)}>Keep source</button>
+        </div>
+      </dialog>
+    </main>
+  </div>;
+}

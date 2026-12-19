@@ -1,0 +1,40 @@
+# R1 Local UI Increment Report
+
+Date: 2026-12-19 (Asia/Kolkata)  
+Status: **PARTIAL**
+
+## Implemented increment
+
+`12_IMPLEMENTATION/phase-1-local-harness/` includes a local Vite/React browser interface over the tested deterministic core. It offers a session-only research question; explicit source-rights selection; bounded CSV selection through the browser file control or pasted CSV text; visible mapping; invalid/duplicate counts; escaped evidence text; local intent correction with old-to-new session history; a deterministic candidate brief with visible supporting/counter evidence identifiers and limitations; a fixed-name UTF-8 Markdown download containing evidence IDs rather than raw evidence text; and source removal that marks linked local claims stale.
+
+The interface never uses a selected file path. It reads the browser-provided `File` object only after a 256 KiB size check, keeps content in session memory, and sends no file content to a service. Mapping state uses null-prototype records and blocks prototype-sensitive column names. The irreversible-session warning now uses a native modal dialog with keyboard Escape cancellation and returned focus.
+
+The visual direction is intentionally an evidence desk rather than a dashboard: paper-toned surface, large editorial heading, restrained amber warning marker and dense-but-readable mapping/result panels.
+
+## Executed evidence
+
+| Check | Result |
+|---|---|
+| Component/core tests | PASS - 16 Vitest tests across 2 files |
+| Static type/build | PASS - `tsc --noEmit` and Vite static build |
+| Dependency audit | PASS - `npm audit --audit-level=high --no-fund` found 0 vulnerabilities |
+| Rendered local browser smoke | PASS - rights gate, synthetic file selection, import, native-dialog Escape, source deletion; no console errors |
+| Rendered browser ingestion-safety path | PASS - oversized file rejection, malformed CSV alert, and disabled `__proto__` mapping with safe-column import; no console errors |
+| Rendered browser content-safety path | PASS - synthetic HTML/script-like text remains inert and absent from Markdown export; keyboard Enter/Escape dialog path returns focus; no console errors |
+| Rendered browser correction-history path | PASS - changing a synthetic signal reveals labelled old/new local history and re-selecting the effective intent does not duplicate it; no console errors |
+| Rendered browser export-boundary path | PASS - two generated Markdown downloads have the fixed filename and byte-identical LF-only UTF-8 content, include candidate/evidence/limitation metadata, and omit raw imported text; no console errors |
+| Rendered browser candidate-evidence path | PASS - labelled candidate evidence and limitation lists expose IDs, name the empty counter-evidence state after correction, and omit raw imported text; no console errors |
+| Automated accessibility rules | PASS - local axe-core 4.14.1 returned 0 violations for WCAG 2/2.1/2.2 A/AA tags on the initial rendered page |
+| Screenshot review | PASS - `test-artifacts/browser-smoke.png` and `test-artifacts/browser-candidate-evidence.png` reviewed locally |
+
+## Security and boundary checks
+
+The interface uses React text rendering for CSV content, contains no HTML injection API, has no fetch/network path, reads no filesystem path, has no credential/model configuration and allows no unknown-rights import. The only download is a locally generated Markdown Blob containing candidate/evidence IDs and limitations, not raw evidence text.
+
+## Non-claims
+
+This is not a deployable product, local persistence implementation, multi-user app, Cloudflare proof, connector, PII/retention solution, accessibility conformance result, user study or R1 release. All data disappears when the page session ends. The acceptance plan remains largely NOT TESTED.
+
+## Next safe work
+
+Add an automated keyboard-only candidate/export path; complete manual screen-reader, 200% zoom and reduced-motion checks; choose a local persistence/backup/retention design. Hosted deployment remains a separate user decision.

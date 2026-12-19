@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tests": {
+    "audit": {
+      "log": ".execution/logs/audit-latest.log",
+      "status": "PASS"
+    },
+    "browser_a11y": {
+      "log": ".execution/logs/browser-a11y-latest.log",
+      "status": "PASS"
+    },
+    "browser_candidate_evidence": {
+      "log": ".execution/logs/browser-candidate-evidence-latest.log",
+      "status": "PASS"
+    },
+    "browser_content_safety": {
+      "log": ".execution/logs/browser-content-safety-latest.log",
+      "status": "PASS"
+    },
+    "browser_correction_history": {
+      "log": ".execution/logs/browser-correction-history-latest.log",
+      "status": "PASS"
+    },
+    "browser_export_boundary": {
+      "log": ".execution/logs/browser-export-boundary-latest.log",
+      "status": "PASS"
+    },
+    "browser_ingestion_safety": {
+      "log": ".execution/logs/browser-ingestion-safety-latest.log",
+      "status": "PASS"
+    },
+    "browser_smoke": {
+      "log": ".execution/logs/browser-smoke-latest.log",
+      "status": "PASS"
+    },
+    "build": {
+      "log": ".execution/logs/build-latest.log",
+      "status": "PASS"
+    },
+    "unit_and_type": {
+      "log": ".execution/logs/test-latest.log",
+      "status": "PASS"
+    }
+  }
+}

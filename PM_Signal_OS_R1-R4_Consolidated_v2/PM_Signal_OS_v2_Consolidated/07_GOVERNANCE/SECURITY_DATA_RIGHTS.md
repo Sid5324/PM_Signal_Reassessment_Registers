@@ -1,0 +1,6 @@
+# Security and data rights
+Threats: cross-tenant object access, credential leakage, SSRF through source URLs, prompt injection, malicious uploads, data over-retention, duplicate external actions, cost abuse, unsafe tool calls. Controls: server-side object authorisation, secret bindings, URL allowlist and network checks, redirects revalidated, file size/type caps, untrusted text isolation, tool allowlists, approval, audit logs, budget reservation, deletion workflow.
+
+Sources: authorised CSV/manual/transcripts and synthetic fixtures first; PDF/DOCX browser parsing with caps. Public aggregate dataset conditional on licence; Google Play and Apple competitor collectors experimental (official own-app APIs not general competitor access); RSS, GitHub, HN and docs subject to rights and rate limits; authorised analytics/support/traces later. No CAPTCHA bypass. Record source owner, rights, licence, method, time, coverage, retention and deletion. Unknown rights prohibit collection. Public availability does not grant redistribution.
+
+Deletion must remove or anonymise source records and derived links according to policy; mark affected published claims stale. Trace imports redact PII/secrets. Define data access, incident response, backup, restoration and deletion tests. No legal compliance certification claimed.

@@ -1,0 +1,6 @@
+# Quality and release verification
+Proposed targets, not measured: zero successful unauthorised cross-tenant accesses in approved tests; 100% accepted structured outputs schema-valid; 100% published factual claims linked or explicitly qualified; deterministic fixtures all pass; classification macro-F1 >=0.80 on agreed labelled holdout; critical safety failures zero unresolved; quota cap prevents new work; every tool call traced; import duplicate fixtures pass.
+
+Test layers: unit (scoring, validation, parsing); contract (API, source, model, tool); integration (D1 migrations/auth/jobs); end-to-end (four vertical slices); evaluation (golden, synthetic labelled, human reviewed holdout); accessibility (keyboard, focus, contrast, alternatives); security (tenant, SSRF, injection, secrets, permission revocation); resilience (timeouts, retry, cancel, queue expiry, budget exhaustion, restore).
+
+Evidence record: test ID, linked requirement, fixture/version, command, environment, expected/actual, timestamp, artifact and PASS/PARTIAL/FAIL/BLOCKED/NOT TESTED. Do not count a test file or compilation as an end-to-end pass. Each release has exit criteria in 09_RELEASES. No tests executed in this packaging turn.
