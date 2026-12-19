@@ -6,9 +6,12 @@ import {
   correctIntent,
   createOpportunityBrief,
   exportBriefMarkdown,
+  exportBriefCsv,
   importCsv,
   summariseByIntent,
+  summariseByProduct,
 } from "../src/core.js";
+import { saveSyntheticSnapshot } from "../src/localSnapshot.js";
 
 const importedAt = "2026-12-18T00:00:00.000Z";
 
@@ -42,6 +45,37 @@ function request(overrides: Partial<Parameters<typeof importCsv>[0]> = {}) {
 }
 
 describe("Phase 1 deterministic import harness", () => {
+  it("rejects non-synthetic records before opening browser snapshot storage", async () => {
+    const result = await importCsv(request({ source: { ...request().source, rights: "authorized" } }), importedAt);
+    if (result.state !== "succeeded") throw new Error("Expected success");
+    await expect(saveSyntheticSnapshot("Question", result.records)).rejects.toThrow("invalid or unsupported");
+  });
+  it("quotes CSV cells and prefixes formula-like metadata without exporting raw signals", () => {
+    const csv = exportBriefCsv({
+      title: '=HYPERLINK("https://invalid.example")',
+      scope: "  ＝1+1",
+      evidenceIds: ["sig_a"],
+      counterEvidenceIds: [],
+      limitations: ["line one, \"quoted\"\nline two", "\t@formula"],
+    });
+    expect(csv).toContain('"title","text: =HYPERLINK(""https://invalid.example"")"');
+    expect(csv).toContain('"scope","text:   ＝1+1"');
+    expect(csv).toContain('"limitation","line one, ""quoted""\nline two"');
+    expect(csv).toContain('"limitation","text: \t@formula"');
+    expect(csv.endsWith("\r\n")).toBe(true);
+    expect(csv).toBe(exportBriefCsv({ title: '=HYPERLINK("https://invalid.example")', scope: "  ＝1+1", evidenceIds: ["sig_a"], counterEvidenceIds: [], limitations: ["line one, \"quoted\"\nline two", "\t@formula"] }));
+  });
+  it("compares effective intent counts using each product's imported denominator", async () => {
+    const csv = "product,comment,id\nAtlas,The app is slow,a-1\nAtlas,Please add export,a-2\nNova,Great work,b-1";
+    const result = await importCsv(request({ csv, columnMap: { product: "product", comment: "text", id: "external_id" } }), importedAt);
+    if (result.state !== "succeeded") throw new Error("Expected success");
+    const corrected = correctIntent(result.records[0]!, "reviewer_1", importedAt, "unknown");
+    const products = summariseByProduct([corrected, ...result.records.slice(1)]);
+    expect(products.map(({ product, denominator }) => ({ product, denominator }))).toEqual([{ product: "Atlas", denominator: 2 }, { product: "Nova", denominator: 1 }]);
+    expect(products[0]?.counts).toMatchObject({ unknown: 1, complaint: 0, feature_request: 1 });
+    expect(products[1]?.counts).toMatchObject({ unknown: 0, feature_request: 0 });
+    expect(summariseByProduct([])).toEqual([]);
+  });
   it("rejects an unknown-rights source before parsing data", async () => {
     const result = await importCsv(request({ source: { ...request().source, rights: "unknown" } }), importedAt);
     expect(result.state).toBe("rejected_source");

@@ -15,6 +15,9 @@ h1 { font-size: clamp(2.5rem, 7vw, 5.7rem); line-height: .88; margin: .25rem 0 1
 h2 { margin-top: 0; }
 .lede { font-size: 1.15rem; max-width: 54ch; }
 .note { display: flex; gap: .75rem; border-left: 6px solid #d47f26; background: #fffaf0; padding: .9rem 1rem; margin: 1rem 0; }
+.snapshot-panel { margin: 1rem 0; }
+.snapshot-panel button { margin: 0 .35rem .5rem 0; }
+.snapshot-panel .helper { margin: .4rem 0 0; }
 .import-grid, .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .panel { background: #fffaf0; border: 1px solid #1b211d; box-shadow: 5px 5px 0 #b8b29f; padding: 1.15rem; }
 label, .mapping { display: grid; gap: .35rem; margin: .8rem 0; }
@@ -25,13 +28,28 @@ fieldset { border: 1px solid #b8b29f; margin: 1rem 0; }
 .helper { margin: -.35rem 0 .85rem; color: #3e493f; font-size: .9rem; }
 .status { background: #21362a; color: #fffaf0; padding: .75rem 1rem; margin: 1rem 0; }
 .status-error { background: #852f24; }
-dl { display: flex; gap: 2rem; }
+dl { display: flex; flex-wrap: wrap; gap: 1rem; }
 dd { font-size: 2rem; margin: 0; }
 dt { font-family: "Courier New", monospace; text-transform: uppercase; }
 .issues { border-left: 4px solid #852f24; padding-left: 1.5rem; }
+.comparison-panel { margin: 1rem 0; }
+.table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline: 3px solid #d47f26; outline-offset: 3px; }
+.comparison-panel table { border-collapse: collapse; width: 100%; }
+.comparison-panel caption { text-align: left; font-weight: bold; padding-bottom: .5rem; }
+.comparison-panel th, .comparison-panel td { border: 1px solid #b8b29f; padding: .45rem; text-align: left; }
+.comparison-panel th { background: #ece7d8; }
 .ledger { display: grid; gap: .75rem; }
+.ledger-filters input[type="search"] { width: 100%; padding: .55rem; background: #fffdf6; color: #1b211d; }
 .ledger article { border-top: 1px solid #b8b29f; padding-top: .75rem; }
 .ledger p { white-space: pre-wrap; }
+.provenance { border-left: 3px solid #b8b29f; padding: .35rem .7rem; }
+.provenance summary { cursor: pointer; font-weight: bold; }
+.provenance summary:focus-visible { outline: 3px solid #d47f26; outline-offset: 3px; }
+.provenance dl { display: grid; gap: .45rem; margin: .75rem 0; }
+.provenance dt { font-size: .72rem; }
+.provenance dd { font-size: .9rem; overflow-wrap: anywhere; }
+.provenance p { color: #3e493f; font-size: .85rem; }
 .correction-history { margin: .75rem 0 0; padding-left: 1.25rem; }
 .correction-history li { display: grid; gap: .15rem; margin-top: .4rem; }
 .ledger small, .limitation { color: #3e493f; }

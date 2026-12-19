@@ -21,6 +21,10 @@
       "log": ".execution/logs/browser-correction-history-latest.log",
       "status": "PASS"
     },
+    "browser_csv_export": {
+      "log": ".execution/logs/browser-csv-export-latest.log",
+      "status": "PASS"
+    },
     "browser_export_boundary": {
       "log": ".execution/logs/browser-export-boundary-latest.log",
       "status": "PASS"
@@ -37,8 +41,20 @@
       "log": ".execution/logs/browser-keyboard-export-latest.log",
       "status": "PASS"
     },
+    "browser_product_comparison": {
+      "log": ".execution/logs/browser-product-comparison-latest.log",
+      "status": "PASS"
+    },
+    "browser_provenance": {
+      "log": ".execution/logs/browser-provenance-latest.log",
+      "status": "PASS"
+    },
     "browser_repeated_import": {
       "log": ".execution/logs/browser-repeated-import-latest.log",
+      "status": "PASS"
+    },
+    "browser_signal_filters": {
+      "log": ".execution/logs/browser-signal-filters-latest.log",
       "status": "PASS"
     },
     "browser_smoke": {
@@ -47,6 +63,10 @@
     },
     "browser_staged_removal": {
       "log": ".execution/logs/browser-staged-removal-latest.log",
+      "status": "PASS"
+    },
+    "browser_synthetic_snapshot": {
+      "log": ".execution/logs/browser-synthetic-snapshot-latest.log",
       "status": "PASS"
     },
     "build": {

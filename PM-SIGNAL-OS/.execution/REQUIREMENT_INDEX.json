@@ -7,8 +7,8 @@
       "R4": 31
     },
     "by_status": {
-      "PARTIALLY_IMPLEMENTED": 17,
-      "PROPOSED": 291
+      "PARTIALLY_IMPLEMENTED": 20,
+      "PROPOSED": 288
     },
     "total": 308
   },
@@ -17,7 +17,7 @@
       "decision_ref": "",
       "evidence_status": "PARTIAL",
       "id": "FR-001",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 Session-only research-question capture",
+      "implementation_destination": "12_IMPLEMENTATION/R1/TBD; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local research-question capture and opt-in synthetic snapshot",
       "module_id": "M01",
       "parent_id": "",
       "priority": "P0",
@@ -25,7 +25,7 @@
       "statement": "Create/edit/archive research project",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD; TE-P2-001/002 local UI build and browser smoke"
+      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot"
     },
     {
       "decision_ref": "",
@@ -95,27 +95,27 @@
       "statement": "Canonical signal storage",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests); TE-P2-013"
+      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests); TE-P2-013; TE-P2-018"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "FR-007",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 bounded text, product and classification filters for the session ledger",
       "module_id": "M04",
       "parent_id": "",
       "priority": "P0",
       "release": "R1",
       "statement": "Search and filters",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
+      "verification_method": "TE-P2-016 synthetic browser search/filter, reset and axe checks"
     },
     {
       "decision_ref": "ADR-006",
       "evidence_status": "PARTIAL",
       "id": "FR-008",
-      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/core.ts \u2014 Signal provenance fields and scoped in-memory retrieval; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 Escaped evidence ledger with provenance-derived row context",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/core.ts \u2014 Signal provenance fields and scoped in-memory retrieval; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 escaped evidence ledger with labelled session provenance details",
       "module_id": "M03; M10",
       "parent_id": "",
       "priority": "P0",
@@ -123,7 +123,7 @@
       "statement": "Record provenance/detail view",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests); TE-P2-001/002 local UI build and browser smoke"
+      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests); TE-P2-001/002 local UI build and browser smoke; TE-P2-014"
     },
     {
       "decision_ref": "ADR-006",
@@ -165,21 +165,21 @@
       "statement": "Human correction of labels/membership",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007/011 local UI and keyboard browser proof"
+      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007/011 local UI and keyboard browser proof; TE-P2-018"
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "FR-012",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/core.ts \u2014 summariseByProduct; src/App.tsx \u2014 local product/intent comparison with imported denominators",
       "module_id": "M08; M12",
       "parent_id": "",
       "priority": "P1",
       "release": "R1",
       "statement": "Cross-product theme comparison",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "Proposed acceptance in mapped module brief; executable test TBD"
+      "verification_method": "TE-P1-001; TE-P2-015 synthetic product/intent comparison and accessible table"
     },
     {
       "decision_ref": "",
@@ -199,7 +199,7 @@
       "decision_ref": "ADR-006",
       "evidence_status": "PARTIAL",
       "id": "FR-014",
-      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/core.ts \u2014 exportBriefMarkdown \u2014 deterministic LF Markdown evidence-ID export; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 fixed-name local `text/markdown;charset=utf-8` Blob download",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/core.ts \u2014 exportBriefMarkdown and exportBriefCsv \u2014 deterministic candidate metadata/evidence-ID exports; 12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 fixed-name local UTF-8 Markdown and CSV Blob downloads",
       "module_id": "M17",
       "parent_id": "",
       "priority": "P1",
@@ -207,7 +207,7 @@
       "statement": "Markdown/CSV export",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (15 passing local synthetic tests); TE-P2-001/002/006/008 local UI, content-safety and repeat-download browser proof"
+      "verification_method": "TE-P1-001: npm run check (15 passing local synthetic tests); TE-P2-001/002/006/008 local UI, content-safety and repeat-download browser proof; TE-P2-017"
     },
     {
       "decision_ref": "",
@@ -588,18 +588,18 @@
       "verification_method": "Define input contract, permission, success/error states and a fixture before implementation."
     },
     {
-      "decision_ref": "",
-      "evidence_status": "NOT TESTED",
+      "decision_ref": "ADR-008",
+      "evidence_status": "PARTIAL",
       "id": "M04",
-      "implementation_destination": "12_IMPLEMENTATION/R1/TBD",
+      "implementation_destination": "12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx \u2014 local signal ledger search/filter, provenance and correction display",
       "module_id": "M04",
       "parent_id": "",
       "priority": "Baseline",
       "release": "R1",
       "statement": "Provide Signal inbox capability: Search; filters; saved views; review; bulk actions; undo.",
-      "status": "PROPOSED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "Proposed module acceptance: Trace every result to original source; undo correction"
+      "verification_method": "TE-P2-007/014/016 local correction, provenance and search/filter browser evidence"
     },
     {
       "decision_ref": "",
@@ -1187,7 +1187,7 @@
       "statement": "Provide Evidence repository capability: Quotes; annotations; search; claims; contradictions; quality; freshness.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "TE-P1-004: core contract mechanics within npm run check; TE-P2-001/002/007/008/009 local UI and browser proof; TE-P2-013"
+      "verification_method": "TE-P1-004: core contract mechanics within npm run check; TE-P2-001/002/007/008/009 local UI and browser proof; TE-P2-013; TE-P2-014"
     },
     {
       "decision_ref": "",
@@ -4113,7 +4113,7 @@
       "statement": "Minimise personal data; provide delete/export controls.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006/011/012: local UI, browser smoke and synthetic content-safety/keyboard evidence"
+      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006/011/012: local UI, browser smoke and synthetic content-safety/keyboard evidence; TE-P2-018"
     },
     {
       "decision_ref": "ADR-006",

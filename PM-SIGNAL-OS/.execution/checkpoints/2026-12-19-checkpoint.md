@@ -1,35 +1,35 @@
 # Checkpoint - 2026-12-19
 
 ## Verified state
-- Requirements: 308 total; 17 partial; 291 proposed.
-- Test-log summary: 14/14 fixed checks passed.
+- Requirements: 308 total; 20 partial; 288 proposed.
+- Test-log summary: 19/19 fixed checks passed.
 
 ## Active batch
-# Active Batch: R1-B18 - Repeated-Import Session Consistency
+# Active Batch: R1-B23 - Synthetic Browser Snapshot
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `FR-003`, `FR-006`, `M10`; partial evidence only.
+Requirements: `FR-001`, `FR-006`, `FR-011`, `NFR-004`; partial synthetic evidence.
 
 ## Outcome
 
-`test/browser_repeated_import.py` verifies unique additions, duplicate-only and invalid-only retries, retained corrections, overlapping imports and a removal count matching the visible ledger. Recorded as `TE-P2-013`; 16 tests, build and relevant browser regressions passed. This remains a single declared session source, not durable storage or multi-source lineage.
+`test/browser_synthetic_snapshot.py` verifies explicit synthetic save/restore, correction recovery, cancellation, separate deletion, corrupt/unsupported payload rejection, disabled real-source UI, blocked storage and restored-state axe. Recorded as `TE-P2-018`; 19 tests, build and relevant browser regressions passed. A snapshot is a separate browser-local copy, not backup, secure real-data storage, or multi-tab conflict proof.
 
-The local store and visible ledger now both accumulate accepted unique signals; existing claims are retained and corrections update both views.
+ADR-008 selects a local-first, single-user R1 following user delegation; real-source rights and durable storage evidence remain open.
 
 ## Next batch
 
-R1-B19: surface available local signal provenance, subject to a fresh budget and blocker check.
+R1-B24: implement selected-product setup and unmeasured comparison states, subject to a fresh budget and blocker check.
 
 ## Open blockers
 # Open Blockers and Decisions
 
 | ID | Decision or missing evidence | Effect | Status |
 |---|---|---|---|
-| D-01 | Name the target user and primary task | Determines the validated R1 workflow and customer evidence | USER DECISION REQUIRED |
-| D-02 | Confirm local-only versus Cloudflare-hosted, multi-workspace-ready production profile | Blocks persistence, authentication, schema and tenant implementation | USER DECISION REQUIRED |
-| D-03 | Approve source-rights, retention, deletion/anonymisation, and PII policy for real data | Blocks authorised non-synthetic ingestion | USER DECISION REQUIRED |
-| D-04 | Name product owner and release-acceptance authority | Blocks release sign-off | USER DECISION REQUIRED |
+| D-01 | Validate the selected target user and primary task | Individual PM and cross-product research selected in ADR-008; customer evidence remains missing | HYPOTHESIS SELECTED; NOT VALIDATED |
+| D-02 | Implement and verify selected local-first persistence profile | ADR-008 selects local single-user R1; an opt-in synthetic snapshot is implemented, but migration, recovery, multi-tab conflict and real-data safeguards remain open | PARTIAL; MORE EVIDENCE REQUIRED |
+| D-03 | Verify rights, retention, deletion/anonymisation, and PII policy for each real source | Synthetic fixtures permitted; no dataset rights have been established | REAL DATA BLOCKED |
+| D-04 | Establish accountable owner and release acceptance | Requesting user is sponsor; evidence and identifiable release authority remain required | ACCEPTANCE NOT YET GRANTED |
 | E-01 | Customer/task validation | Product value and scope remain unvalidated | NOT TESTED |
 | E-02 | File-level licences/security/build review for candidate repositories | Blocks code reuse/dependency adoption | PARTIAL |
 | E-03 | Cloudflare account/quota/runtime evidence | Not needed for local proof; required before hosted claims | NOT TESTED |
@@ -37,4 +37,4 @@ R1-B19: surface available local signal provenance, subject to a fresh budget and
 Safe local synthetic work may continue only where it does not assume a resolution above.
 
 ## Next action
-Inspect the existing provenance contract and surface the available source, rights, row and time context in the synthetic ledger; test without claiming durable or multi-source lineage.
+Implement and test up to three explicit session product selections, including duplicate/limit checks and unmeasured comparison states; preserve existing imported data.

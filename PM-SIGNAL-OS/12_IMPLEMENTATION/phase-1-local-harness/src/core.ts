@@ -123,6 +123,12 @@ export interface IntentCount {
   readonly evidenceIds: readonly string[];
 }
 
+export interface ProductIntentSummary {
+  readonly product: string;
+  readonly denominator: number;
+  readonly counts: Readonly<Record<Intent, number>>;
+}
+
 export interface OpportunityBrief {
   readonly title: string;
   readonly scope: string;
@@ -507,6 +513,23 @@ export function summariseByIntent(records: readonly Signal[]): readonly IntentCo
     .sort((left, right) => left.intent.localeCompare(right.intent));
 }
 
+/** Counts only imported records; an absent product is not measured. */
+export function summariseByProduct(records: readonly Signal[]): readonly ProductIntentSummary[] {
+  const products = new Map<string, { denominator: number; counts: Record<Intent, number> }>();
+  for (const record of records) {
+    let product = products.get(record.product);
+    if (!product) {
+      product = { denominator: 0, counts: { complaint: 0, feature_request: 0, praise: 0, question: 0, comparison: 0, other: 0, unknown: 0 } };
+      products.set(record.product, product);
+    }
+    product.denominator += 1;
+    product.counts[record.effectiveIntent] += 1;
+  }
+  return [...products.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([product, value]) => ({ product, denominator: value.denominator, counts: value.counts }));
+}
+
 export function createOpportunityBrief(records: readonly Signal[], intent: Intent): OpportunityBrief {
   const supporting = records
     .filter((record) => record.effectiveIntent === intent)
@@ -545,6 +568,26 @@ export function exportBriefMarkdown(brief: OpportunityBrief): string {
     ...brief.limitations.map((limitation) => `- ${limitation}`),
     "",
   ].join("\n");
+}
+
+function csvTextCell(value: string): string {
+  const normalized = value.normalize("NFKC");
+  const risky = /^[\s\u0000-\u001f\u007f]*[=+\-@]/u.test(normalized) || /^[\t\r\n]/u.test(value);
+  const text = risky ? `text: ${value}` : value;
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
+/** Exports candidate metadata and opaque evidence IDs; never includes raw signal text. */
+export function exportBriefCsv(brief: OpportunityBrief): string {
+  const rows: readonly (readonly [string, string])[] = [
+    ["section", "value"],
+    ["title", brief.title],
+    ["scope", brief.scope],
+    ...brief.evidenceIds.map((id): [string, string] => ["supporting_evidence_id", id]),
+    ...brief.counterEvidenceIds.map((id): [string, string] => ["counter_evidence_id", id]),
+    ...brief.limitations.map((value): [string, string] => ["limitation", value]),
+  ];
+  return `${rows.map((row) => row.map(csvTextCell).join(",")).join("\r\n")}\r\n`;
 }
 
 function workspaceKey(workspaceId: string, id: string): string {

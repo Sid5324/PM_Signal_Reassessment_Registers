@@ -1,15 +1,15 @@
-# Active Batch: R1-B18 - Repeated-Import Session Consistency
+# Active Batch: R1-B23 - Synthetic Browser Snapshot
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `FR-003`, `FR-006`, `M10`; partial evidence only.
+Requirements: `FR-001`, `FR-006`, `FR-011`, `NFR-004`; partial synthetic evidence.
 
 ## Outcome
 
-`test/browser_repeated_import.py` verifies unique additions, duplicate-only and invalid-only retries, retained corrections, overlapping imports and a removal count matching the visible ledger. Recorded as `TE-P2-013`; 16 tests, build and relevant browser regressions passed. This remains a single declared session source, not durable storage or multi-source lineage.
+`test/browser_synthetic_snapshot.py` verifies explicit synthetic save/restore, correction recovery, cancellation, separate deletion, corrupt/unsupported payload rejection, disabled real-source UI, blocked storage and restored-state axe. Recorded as `TE-P2-018`; 19 tests, build and relevant browser regressions passed. A snapshot is a separate browser-local copy, not backup, secure real-data storage, or multi-tab conflict proof.
 
-The local store and visible ledger now both accumulate accepted unique signals; existing claims are retained and corrections update both views.
+ADR-008 selects a local-first, single-user R1 following user delegation; real-source rights and durable storage evidence remain open.
 
 ## Next batch
 
-R1-B19: surface available local signal provenance, subject to a fresh budget and blocker check.
+R1-B24: implement selected-product setup and unmeasured comparison states, subject to a fresh budget and blocker check.

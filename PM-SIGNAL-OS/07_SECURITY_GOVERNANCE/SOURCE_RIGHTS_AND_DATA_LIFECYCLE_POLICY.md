@@ -20,8 +20,8 @@ Every accepted signal must retain: opaque source ID, non-secret label, source-ri
 
 ## Lifecycle behavior
 
-1. The current harness keeps data only in process memory; ending the process removes it. It makes no backup or durability claim.
-2. A source deletion request removes affected in-memory signals and marks claims that cite them `stale`. The local behavior is covered by TE-P1-004.
+1. The harness keeps data in session memory by default. It also offers an explicitly saved synthetic-only browser-local snapshot; this separate copy survives a page reload until deleted or browser storage is cleared/evicted. It is not a backup or a real-data durability claim. See `05_ENGINEERING/R1_LOCAL_SNAPSHOT_CONTRACT.md`.
+2. A source deletion request removes affected in-memory signals and marks claims that cite them `stale`. A saved synthetic snapshot and downloaded files remain separately and the UI discloses this. The local behavior is covered by TE-P1-004 and TE-P2-018.
 3. A persisted implementation must define content deletion/anonymisation, derived-record propagation, backups, restore handling, retention window, export access and audit metadata separately before accepting non-synthetic material.
 4. Immutable audit metadata must not retain deleted raw content. It may retain a minimal deletion event, scope, timestamp and affected-record count where permitted by the selected policy.
 

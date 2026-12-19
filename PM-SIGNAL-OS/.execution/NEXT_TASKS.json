@@ -96,9 +96,54 @@
       "title": "Visible local signal provenance",
       "release": "R1",
       "requirement_ids": ["FR-008", "M10"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-014; provenance is session-only and source rights are user declarations."
+    },
+    {
+      "id": "R1-B20",
+      "title": "Local product and intent comparison",
+      "release": "R1",
+      "requirement_ids": ["FR-012"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-015; intent comparison is not theme clustering."
+    },
+    {
+      "id": "R1-B21",
+      "title": "Local signal search and filters",
+      "release": "R1",
+      "requirement_ids": ["FR-007", "M04"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-016; saved views and persistence remain open."
+    },
+    {
+      "id": "R1-B22",
+      "title": "Safe local CSV brief export",
+      "release": "R1",
+      "requirement_ids": ["FR-014"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-017; formula-like cells are prefixed and raw imported evidence is omitted."
+    },
+    {
+      "id": "R1-B23",
+      "title": "Local persistence and recovery contract",
+      "release": "R1",
+      "requirement_ids": ["FR-001", "FR-006", "FR-011", "NFR-004"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-018; synthetic snapshot is not a backup or real-data storage approval."
+    },
+    {
+      "id": "R1-B24",
+      "title": "Selected-product setup and comparison scope",
+      "release": "R1",
+      "requirement_ids": ["FR-002", "FR-012"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Inspect the existing provenance contract and surface the available source, rights, row and time context in the synthetic ledger; test without claiming durable or multi-source lineage."
+      "next_action": "Implement and test up to three explicit session product selections, including duplicate/limit checks and unmeasured comparison states; preserve existing imported data."
     },
     {
       "id": "R1-B16",

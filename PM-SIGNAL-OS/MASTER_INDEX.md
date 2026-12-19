@@ -19,12 +19,14 @@
 | Phase 1 feasibility gates | `04_ARCHITECTURE/PHASE_1_FEASIBILITY_GATES.md` | Proposed Phase 1 |
 | Local feasibility architecture | `04_ARCHITECTURE/R1_LOCAL_FEASIBILITY_ARCHITECTURE.md` | Provisional Phase 2 |
 | ADR-007 | `04_ARCHITECTURE/ADR-007_LOCAL_FIRST_FEASIBILITY.md` | Provisional |
+| ADR-008 | `04_ARCHITECTURE/ADR-008_R1_LOCAL_FIRST_DELIVERY.md` | Selected local-first R1 planning profile |
 | Source inventory | `01_RESEARCH/SOURCE_INVENTORY.md` | Phase 0 |
 | Repository register | `01_RESEARCH/REPOSITORY_CANDIDATE_REGISTER.md` | Phase 0 |
 | Repository reuse addendum | `02_RESEARCH/CONSOLIDATED_REPOSITORY_SELECTION_MATRIX.csv` | Imported research leads; not approved dependencies |
 | Addendum feature mapping | `02_RESEARCH/FEATURE_TO_REPOSITORY_MAPPING.csv` | Proposed mappings; canonical requirements remain authoritative |
 | Reuse audit template | `13_TRACEABILITY/REUSE_AUDIT_TEMPLATE.csv` | Use before adopting external code |
 | Harness dependency register | `05_ENGINEERING/PHASE_1_DEPENDENCY_REGISTER.md` | Phase 1 — local only |
+| Synthetic snapshot contract | `05_ENGINEERING/R1_LOCAL_SNAPSHOT_CONTRACT.md` | Partial browser-local feasibility |
 | Risk register | `07_SECURITY_GOVERNANCE/RISK_REGISTER.md` | Phase 0 |
 | Source rights/data lifecycle policy | `07_SECURITY_GOVERNANCE/SOURCE_RIGHTS_AND_DATA_LIFECYCLE_POLICY.md` | Local feasibility |
 | Resource budget register | `11_OPERATIONS/RESOURCE_BUDGET_REGISTER.md` | Phase 0 |
