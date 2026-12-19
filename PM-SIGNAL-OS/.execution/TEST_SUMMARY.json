@@ -37,6 +37,10 @@
       "log": ".execution/logs/browser-keyboard-export-latest.log",
       "status": "PASS"
     },
+    "browser_repeated_import": {
+      "log": ".execution/logs/browser-repeated-import-latest.log",
+      "status": "PASS"
+    },
     "browser_smoke": {
       "log": ".execution/logs/browser-smoke-latest.log",
       "status": "PASS"

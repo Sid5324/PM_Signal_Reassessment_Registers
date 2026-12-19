@@ -87,9 +87,18 @@
       "title": "Repeated-import session consistency",
       "release": "R1",
       "requirement_ids": ["FR-003", "FR-006", "M10"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-013; repeated imports use a single declared source and remain session-only."
+    },
+    {
+      "id": "R1-B19",
+      "title": "Visible local signal provenance",
+      "release": "R1",
+      "requirement_ids": ["FR-008", "M10"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Investigate repeated synthetic imports and reconcile the visible ledger with the in-memory store, claims and removal counts; keep all data session-only."
+      "next_action": "Inspect the existing provenance contract and surface the available source, rights, row and time context in the synthetic ledger; test without claiming durable or multi-source lineage."
     },
     {
       "id": "R1-B16",

@@ -120,6 +120,7 @@ export function App() {
 
   function updateMapping(header: string, target: string) {
     if (isBlockedMappingKey(header)) return;
+    stagingGeneration.current += 1;
     setMapping((current) => {
       const next = Object.create(null) as Record<string, string>;
       for (const [existingHeader, existingTarget] of Object.entries(current)) next[existingHeader] = existingTarget;
@@ -130,7 +131,7 @@ export function App() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const generation = stagingGeneration.current;
+    const generation = ++stagingGeneration.current;
     if (question.trim().length === 0) {
       announce("A research question is required.", true);
       questionRef.current?.focus();
@@ -147,14 +148,17 @@ export function App() {
         source: { id: "source_demo", label: "Local declared source", rights: sourceRights, capturedAt: new Date().toISOString() },
         csv,
         columnMap,
+        existingDedupKeys: new Set(records.map((record) => record.dedupKey)),
         budget: { remainingImportOperations: 1, remainingWrites: 100 },
       }, new Date().toISOString());
       if (generation !== stagingGeneration.current) return;
       setResult(next);
       if (next.state === "succeeded") {
         store.current.addSignals("local_r1", next.records);
-        setRecords(next.records);
-        if (next.records[0]) store.current.createClaim("local_r1", "claim_demo", [next.records[0].id]);
+        setRecords((current) => [...current, ...next.records]);
+        if (next.records[0] && !store.current.getClaim("local_r1", "claim_demo")) {
+          store.current.createClaim("local_r1", "claim_demo", [next.records[0].id]);
+        }
         announce(`Import complete: ${next.summary.acceptedRows} accepted, ${next.summary.invalidRows} invalid, ${next.summary.duplicateRows} duplicates.`);
       } else {
         announce(next.reason, true);
@@ -189,9 +193,9 @@ export function App() {
 
   function updateIntent(record: Signal, nextIntent: Intent) {
     if (record.effectiveIntent === nextIntent) return;
-    setRecords((current) => current.map((signal) => signal.id === record.id
-      ? correctIntent(signal, "local_user", new Date().toISOString(), nextIntent)
-      : signal));
+    const corrected = correctIntent(record, "local_user", new Date().toISOString(), nextIntent);
+    store.current.addSignals("local_r1", [corrected]);
+    setRecords((current) => current.map((signal) => signal.id === record.id ? corrected : signal));
     announce(`Intent corrected locally from ${record.effectiveIntent.replaceAll("_", " ")} to ${nextIntent.replaceAll("_", " ")}. History is shown in the ledger.`);
   }
 
@@ -223,6 +227,7 @@ export function App() {
           <label htmlFor="csv-file">Use local CSV file</label>
           <input ref={fileInputRef} id="csv-file" type="file" accept=".csv,text/csv" onChange={chooseFile} aria-describedby="csv-file-help" />
           <p id="csv-file-help" className="helper">Maximum {MAX_IMPORT_BYTES} bytes. The browser reads the selected file; no path or file content is sent to a service.</p>
+          <p className="helper">New imports add unique signals to this session; existing signals and corrections remain.</p>
           <label htmlFor="csv">CSV text</label>
           <textarea id="csv" value={csv} onChange={(event) => { stagingGeneration.current += 1; setCsv(event.target.value); setResult(null); }} placeholder="Paste authorised CSV text or select a local CSV." aria-describedby="csv-file-help" rows={8} />
           {headers.length > 0 && <fieldset>

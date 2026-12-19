@@ -56,6 +56,7 @@ with sync_playwright() as playwright:
     page.get_by_role("heading", name="Signal ledger").wait_for()
 
     # Hold an import while removing the prior signals; the old import must not repopulate them.
+    csv_text.fill("product,comment,id\nNova,Pending synthetic item,p-1")
     page.evaluate("""() => {
       const original = crypto.subtle.digest.bind(crypto.subtle);
       crypto.subtle.digest = (...args) => new Promise((resolve, reject) => {

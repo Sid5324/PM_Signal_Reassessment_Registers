@@ -2,24 +2,24 @@
 
 ## Verified state
 - Requirements: 308 total; 17 partial; 291 proposed.
-- Test-log summary: 13/13 fixed checks passed.
+- Test-log summary: 14/14 fixed checks passed.
 
 ## Active batch
-# Active Batch: R1-B17 - Staged CSV Removal Boundary
+# Active Batch: R1-B18 - Repeated-Import Session Consistency
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `NFR-004`; partial evidence only.
+Requirements: `FR-003`, `FR-006`, `M10`; partial evidence only.
 
 ## Outcome
 
-`test/browser_staged_removal.py` verifies cancellation preserves staging and signals, and confirmation clears session signals, staging, file selection, mapping, import result and source rights. Delayed file-read and import completion cannot restore removed session data. Recorded as `TE-P2-012`; 16 tests, build and relevant browser regressions passed. It does not establish secure memory wiping, source-file or export deletion, or durable deletion.
+`test/browser_repeated_import.py` verifies unique additions, duplicate-only and invalid-only retries, retained corrections, overlapping imports and a removal count matching the visible ledger. Recorded as `TE-P2-013`; 16 tests, build and relevant browser regressions passed. This remains a single declared session source, not durable storage or multi-source lineage.
 
-The confirmation explains that all staged CSV data and file selection will be cleared. A delayed dialog close event no longer closes a reopened dialog.
+The local store and visible ledger now both accumulate accepted unique signals; existing claims are retained and corrections update both views.
 
 ## Next batch
 
-R1-B18: investigate repeated-import session consistency, subject to a fresh budget and blocker check.
+R1-B19: surface available local signal provenance, subject to a fresh budget and blocker check.
 
 ## Open blockers
 # Open Blockers and Decisions
@@ -37,4 +37,4 @@ R1-B18: investigate repeated-import session consistency, subject to a fresh budg
 Safe local synthetic work may continue only where it does not assume a resolution above.
 
 ## Next action
-Investigate repeated synthetic imports and reconcile the visible ledger with the in-memory store, claims and removal counts; keep all data session-only.
+Inspect the existing provenance contract and surface the available source, rights, row and time context in the synthetic ledger; test without claiming durable or multi-source lineage.

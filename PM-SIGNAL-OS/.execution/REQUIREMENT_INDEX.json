@@ -53,7 +53,7 @@
       "statement": "CSV upload and column mapping",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/004/005: local UI, smoke, axe and synthetic failure-path browser evidence (13 total Vitest tests)"
+      "verification_method": "TE-P1-001: 12 deterministic core tests; TE-P2-001/002/004/005: local UI, smoke, axe and synthetic failure-path browser evidence (13 total Vitest tests); TE-P2-013"
     },
     {
       "decision_ref": "",
@@ -95,7 +95,7 @@
       "statement": "Canonical signal storage",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests)"
+      "verification_method": "TE-P1-004: npm run check (12 passing local synthetic tests); TE-P2-013"
     },
     {
       "decision_ref": "",
@@ -1187,7 +1187,7 @@
       "statement": "Provide Evidence repository capability: Quotes; annotations; search; claims; contradictions; quality; freshness.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "MODULE",
-      "verification_method": "TE-P1-004: core contract mechanics within npm run check; TE-P2-001/002/007/008/009 local UI and browser proof"
+      "verification_method": "TE-P1-004: core contract mechanics within npm run check; TE-P2-001/002/007/008/009 local UI and browser proof; TE-P2-013"
     },
     {
       "decision_ref": "",

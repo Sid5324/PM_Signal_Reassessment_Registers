@@ -19,6 +19,7 @@ LOGS = {
     "browser_ingestion_safety": "browser-ingestion-safety-latest.log",
     "browser_keyboard_export": "browser-keyboard-export-latest.log",
     "browser_keyboard_correction_delete": "browser-keyboard-correction-delete-latest.log",
+    "browser_repeated_import": "browser-repeated-import-latest.log",
     "browser_smoke": "browser-smoke-latest.log",
     "browser_staged_removal": "browser-staged-removal-latest.log",
     "build": "build-latest.log",
