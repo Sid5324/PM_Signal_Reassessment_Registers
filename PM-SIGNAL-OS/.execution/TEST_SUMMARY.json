@@ -29,6 +29,10 @@
       "log": ".execution/logs/browser-ingestion-safety-latest.log",
       "status": "PASS"
     },
+    "browser_keyboard_export": {
+      "log": ".execution/logs/browser-keyboard-export-latest.log",
+      "status": "PASS"
+    },
     "browser_smoke": {
       "log": ".execution/logs/browser-smoke-latest.log",
       "status": "PASS"

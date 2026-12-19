@@ -1,0 +1,8 @@
+# Short Codex handoff prompt
+Read only 00_ADDENDUM_README.md, 13_TRACEABILITY/PACKAGE_COMPLETENESS_AUDIT.md and the rows relevant to the next existing batch in 02_RESEARCH/FEATURE_TO_REPOSITORY_MAPPING.csv.
+
+Merge these new research files into the current project's 02_RESEARCH/ and 13_TRACEABILITY/ without overwriting newer documents. Preserve canonical REQUIREMENTS_REGISTER.csv, existing progress, actual implementation, requirement IDs, acceptance plans and prior approvals. This is an additive research update, NOT a replacement architecture or a new implementation request. Treat recommendations as hypotheses and use the current active project's approved decisions.
+
+Verify current register counts and resolve the owner, named user/task, source rights/retention and local vs hosted decisions. Review current 16 partial R1 items and all 12 unsigned formal R1 tests. For each selected dependency-ready batch, read only relevant candidate records; inspect existing code first. If a repository concept helps, audit one pinned source/file, license and dependency tree; test the narrow change against existing baseline. Use the Reuse Audit Template. Don't install every candidate, perform a fresh global repo audit, pay for infrastructure, scrape unapproved sources, or change live architecture. Never classify documentation or mock UI as implementation or accepted functionality.
+
+Map possible new gaps to existing requirement IDs. Add a proposed new requirement only if materially missing, with scope impact and owner approval. Finish R1 before release expansions; retain raw test logs and concise checkpoints. Resume existing efficient Codex protocol and targeted tests.

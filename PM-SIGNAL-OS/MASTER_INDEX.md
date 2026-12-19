@@ -21,6 +21,9 @@
 | ADR-007 | `04_ARCHITECTURE/ADR-007_LOCAL_FIRST_FEASIBILITY.md` | Provisional |
 | Source inventory | `01_RESEARCH/SOURCE_INVENTORY.md` | Phase 0 |
 | Repository register | `01_RESEARCH/REPOSITORY_CANDIDATE_REGISTER.md` | Phase 0 |
+| Repository reuse addendum | `02_RESEARCH/CONSOLIDATED_REPOSITORY_SELECTION_MATRIX.csv` | Imported research leads; not approved dependencies |
+| Addendum feature mapping | `02_RESEARCH/FEATURE_TO_REPOSITORY_MAPPING.csv` | Proposed mappings; canonical requirements remain authoritative |
+| Reuse audit template | `13_TRACEABILITY/REUSE_AUDIT_TEMPLATE.csv` | Use before adopting external code |
 | Harness dependency register | `05_ENGINEERING/PHASE_1_DEPENDENCY_REGISTER.md` | Phase 1 — local only |
 | Risk register | `07_SECURITY_GOVERNANCE/RISK_REGISTER.md` | Phase 0 |
 | Source rights/data lifecycle policy | `07_SECURITY_GOVERNANCE/SOURCE_RIGHTS_AND_DATA_LIFECYCLE_POLICY.md` | Local feasibility |

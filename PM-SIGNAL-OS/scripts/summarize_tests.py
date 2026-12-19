@@ -17,6 +17,7 @@ LOGS = {
     "browser_correction_history": "browser-correction-history-latest.log",
     "browser_export_boundary": "browser-export-boundary-latest.log",
     "browser_ingestion_safety": "browser-ingestion-safety-latest.log",
+    "browser_keyboard_export": "browser-keyboard-export-latest.log",
     "browser_smoke": "browser-smoke-latest.log",
     "build": "build-latest.log",
     "unit_and_type": "test-latest.log",

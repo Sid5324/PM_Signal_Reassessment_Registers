@@ -60,9 +60,18 @@
       "title": "Keyboard-only candidate and export flow",
       "release": "R1",
       "requirement_ids": ["FR-013", "FR-014", "NFR-004"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-010; manual screen-reader, zoom and full accessibility verification remain NOT TESTED."
+    },
+    {
+      "id": "R1-B15",
+      "title": "Keyboard correction and deletion flow",
+      "release": "R1",
+      "requirement_ids": ["FR-011", "NFR-004", "NFR-005"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Add a narrow synthetic browser keyboard path through candidate detail and Markdown download; retain manual screen-reader, zoom and full accessibility verification as NOT TESTED."
+      "next_action": "Assess and test a synthetic keyboard-only correction and source-deletion journey; do not claim durable deletion or accessibility conformance."
     },
     {
       "id": "R1-B16",

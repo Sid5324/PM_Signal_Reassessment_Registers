@@ -2,53 +2,24 @@
 
 ## Verified state
 - Requirements: 308 total; 17 partial; 291 proposed.
-- Test-log summary: 10/10 fixed checks passed.
+- Test-log summary: 11/11 fixed checks passed.
 
 ## Active batch
-# Active Batch: R1-B13 - Candidate Brief Evidence Drill-Down
+# Active Batch: R1-B14 - Keyboard Candidate and Export Flow
 
 Status: COMPLETE  
 Release: R1  
-Scope: local synthetic/browser proof only; no persistence, network, account, or real data.
-
-## Requirement rows
-
-`FR-013`, `M10`.
-
-## Goal
-
-Make the local candidate brief inspectable in the UI: show supporting and counter-evidence identifiers plus all limitations, including an explicit empty-counter state. Continue to exclude raw imported source text and make no persistence claim.
-
-## Relevant context
-
-- `02_PRODUCT/REQUIREMENTS_REGISTER.csv` and `02_PRODUCT/TRACEABILITY_MATRIX.csv`
-- `03_DESIGN/R1_LOCAL_INTERACTION_SPEC.md`
-- `12_IMPLEMENTATION/phase-1-local-harness/src/App.tsx`
-- `12_IMPLEMENTATION/phase-1-local-harness/test/core.test.ts`
-- `12_IMPLEMENTATION/phase-1-local-harness/test/App.test.tsx`
-- `12_IMPLEMENTATION/phase-1-local-harness/test/browser_export_boundary.py`
-
-## Acceptance evidence
-
-1. The candidate panel is a labelled region with semantic sections/lists for supporting IDs, counter IDs and limitations.
-2. The counter-evidence section has a clear empty state after a local correction removes all counter-evidence.
-3. Candidate detail contains evidence identifiers and limitations but no raw imported source text.
-4. The browser path has no console errors and produces a screenshot artifact.
-
-## Test commands
-
-- `npm run check`
-- Local Vite plus all seven Playwright paths: smoke, ingestion safety, content safety, correction history, export boundary, candidate evidence and axe
-- `npm run build`
-- `npm audit --audit-level=high --no-fund`
-
-## Known blockers
-
-CSV export, a durable report repository, persistence, identity, authorisation, full report context and multi-user approval remain out of scope. This local proof must not imply them.
+Requirements: `FR-013`, `FR-014`, `NFR-004`; partial evidence only.
 
 ## Outcome
 
-Completed with 16 passing Vitest tests, seven passing local Playwright paths, a successful Vite build and an audit reporting zero high-severity vulnerabilities. Evidence is recorded as `TE-P2-009`; both requirement rows remain `PARTIALLY_IMPLEMENTED`.
+`test/browser_keyboard_export.py` uses Tab and Enter to load the synthetic demo, import it and download a Markdown brief. It verifies keyboard focus visibility on targeted buttons, candidate evidence and limitation lists, the downloaded filename and sections, and absence of browser console errors. Recorded as `TE-P2-010`. `npm run check` passed 16 tests and traceability validation found 308 matching rows. This is not a full keyboard, screen-reader, zoom, durable deletion or accessibility conformance test.
+
+The supplied repository-reuse addendum was imported additively; its source manifest verified 16 files. No external dependency or repository was adopted.
+
+## Next batch
+
+R1-B15: assess and test synthetic keyboard correction and source deletion, subject to a fresh budget and blocker check.
 
 ## Open blockers
 # Open Blockers and Decisions
@@ -66,4 +37,4 @@ Completed with 16 passing Vitest tests, seven passing local Playwright paths, a 
 Safe local synthetic work may continue only where it does not assume a resolution above.
 
 ## Next action
-Add a narrow synthetic browser keyboard path through candidate detail and Markdown download; retain manual screen-reader, zoom and full accessibility verification as NOT TESTED.
+Assess and test a synthetic keyboard-only correction and source-deletion journey; do not claim durable deletion or accessibility conformance.
