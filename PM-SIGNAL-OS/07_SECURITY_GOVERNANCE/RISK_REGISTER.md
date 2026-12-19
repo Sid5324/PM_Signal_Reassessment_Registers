@@ -22,5 +22,6 @@ Status: ACTIVE. All risks are open unless explicitly stated otherwise. Source ri
 | RISK-AI-001 | No labelled holdout/baseline supports evaluation threshold claims | High | High | Frozen fixtures and human-labelled holdout before quality gate | OPEN |
 | RISK-SEC-001 | Auth provider, permission matrix and tenant-negative tests are unspecified | High | High | Select deployment profile; create server-side authorisation contract and tests | OPEN |
 | RISK-OPS-001 | Restore, queue recovery, resource telemetry and quota pause are untested | Medium | High | Persisted ledger and executed restore/budget-exhaustion tests | OPEN |
+| RISK-CF-002 | Existing Cloudflare resources may serve another product, and the account's plan and overage exposure are unverified | High | High | Confirm resource ownership; preserve existing deployments; obtain read-only billing visibility and verify no-spend enforcement before live usage or resource changes | OPEN |
 
 Source: `90_ARCHIVE_ORIGINAL_v0.1/18_RISK_REGISTER_AND_DECISION_LOG.md`; current governance, operations and Phase 0 research findings.

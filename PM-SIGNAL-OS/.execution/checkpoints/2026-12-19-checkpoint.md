@@ -2,24 +2,24 @@
 
 ## Verified state
 - Requirements: 308 total; 25 partial; 283 proposed.
-- Test-log summary: 23/23 fixed checks passed.
+- Test-log summary: 24/24 fixed checks passed.
 
 ## Active batch
-# Active Batch: R1-B27 - Theme-backed Briefs and Counter-evidence
+# Active Batch: R1-B28 - Cloudflare-hosted Project Foundation
 
-Status: COMPLETE  
+Status: IN PROGRESS
 Release: R1  
-Requirements: `FR-010`, `FR-011`, `FR-013`, `FR-014`; partial synthetic evidence.
+Requirements: `FR-001`, `FR-002`, `M01`; partial synthetic schema evidence only.
 
 ## Outcome
 
-`test/browser_theme_brief.py` verifies explicit support and counter-evidence, unassessed signals, escaped metadata, exports, v5 snapshot restore and v4 in-memory migration. Recorded as `TE-P2-022`; 21 tests, build and related browser checks passed. This is not automatic clustering or customer validation.
+`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a candidate D1 project/product schema with six passing synthetic SQLite tests, recorded as `TE-P3-001`. It is not a live D1 test, authentication, authorization or an implemented hosted workflow.
 
-ADR-008 selects a local-first, single-user R1 following user delegation; real-source rights and durable storage evidence remain open.
+ADR-009 selects Cloudflare hosting. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation.
 
 ## Next batch
 
-R1-B28: inspect the R1 project lifecycle requirements and implement a bounded local project-management increment, subject to a fresh budget and blocker check.
+Continue R1-B28: confirm the intended Cloudflare target and plan; build authenticated server-side project operations and execute isolated synthetic D1 tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.
 
 ## Open blockers
 # Open Blockers and Decisions
@@ -27,14 +27,14 @@ R1-B28: inspect the R1 project lifecycle requirements and implement a bounded lo
 | ID | Decision or missing evidence | Effect | Status |
 |---|---|---|---|
 | D-01 | Validate the selected target user and primary task | Individual PM and cross-product research selected in ADR-008; customer evidence remains missing | HYPOTHESIS SELECTED; NOT VALIDATED |
-| D-02 | Implement and verify selected local-first persistence profile | ADR-008 selects local single-user R1; an opt-in synthetic snapshot is implemented, but migration, recovery, multi-tab conflict and real-data safeguards remain open | PARTIAL; MORE EVIDENCE REQUIRED |
+| D-02 | Implement and verify selected Cloudflare-hosted profile | ADR-009 supersedes local-first hosting; authentication, authorization, D1 compatibility, migration, recovery and real-data safeguards remain open | HOSTED IMPLEMENTATION NOT TESTED |
 | D-03 | Verify rights, retention, deletion/anonymisation, and PII policy for each real source | Synthetic fixtures permitted; no dataset rights have been established | REAL DATA BLOCKED |
 | D-04 | Establish accountable owner and release acceptance | Requesting user is sponsor; evidence and identifiable release authority remain required | ACCEPTANCE NOT YET GRANTED |
 | E-01 | Customer/task validation | Product value and scope remain unvalidated | NOT TESTED |
 | E-02 | File-level licences/security/build review for candidate repositories | Blocks code reuse/dependency adoption | PARTIAL |
-| E-03 | Cloudflare account/quota/runtime evidence | Not needed for local proof; required before hosted claims | NOT TESTED |
+| E-03 | Cloudflare plan, quota, runtime and existing-resource ownership | Read-only inventory found existing PM Intelligence resources; billing-read scope is missing, and their relationship to this project is unconfirmed | PARTIAL INVENTORY; PLAN AND RUNTIME NOT VERIFIED |
 
 Safe local synthetic work may continue only where it does not assume a resolution above.
 
 ## Next action
-Inspect project create/edit/archive requirements and choose a bounded synthetic local increment; preserve snapshot compatibility.
+Request the next unblocked batch or a required human decision.

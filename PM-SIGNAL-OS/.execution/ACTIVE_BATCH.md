@@ -1,15 +1,15 @@
-# Active Batch: R1-B27 - Theme-backed Briefs and Counter-evidence
+# Active Batch: R1-B28 - Cloudflare-hosted Project Foundation
 
-Status: COMPLETE  
+Status: IN PROGRESS
 Release: R1  
-Requirements: `FR-010`, `FR-011`, `FR-013`, `FR-014`; partial synthetic evidence.
+Requirements: `FR-001`, `FR-002`, `M01`; partial synthetic schema evidence only.
 
 ## Outcome
 
-`test/browser_theme_brief.py` verifies explicit support and counter-evidence, unassessed signals, escaped metadata, exports, v5 snapshot restore and v4 in-memory migration. Recorded as `TE-P2-022`; 21 tests, build and related browser checks passed. This is not automatic clustering or customer validation.
+`12_IMPLEMENTATION/cloudflare-r1-foundation/` provides a candidate D1 project/product schema with six passing synthetic SQLite tests, recorded as `TE-P3-001`. It is not a live D1 test, authentication, authorization or an implemented hosted workflow.
 
-ADR-008 selects a local-first, single-user R1 following user delegation; real-source rights and durable storage evidence remain open.
+ADR-009 selects Cloudflare hosting. Read-only discovery found existing PM Intelligence resources, but their relationship to this project is unconfirmed and billing scope is missing; do not change them or assume no-cost operation.
 
 ## Next batch
 
-R1-B28: inspect the R1 project lifecycle requirements and implement a bounded local project-management increment, subject to a fresh budget and blocker check.
+Continue R1-B28: confirm the intended Cloudflare target and plan; build authenticated server-side project operations and execute isolated synthetic D1 tests when safe and authorized. Preserve the existing deployment and avoid unnecessary apps.

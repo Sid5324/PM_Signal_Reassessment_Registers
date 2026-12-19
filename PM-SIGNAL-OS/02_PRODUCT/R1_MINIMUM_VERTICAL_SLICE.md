@@ -1,6 +1,6 @@
 ﻿# R1 Minimum Vertical Slice â€” Provisional Local Profile
 
-Status: PROPOSED. This is a scope boundary for the local single-user feasibility path. It does not discard any v2 module or approve a hosted product.
+Status: HISTORICAL local feasibility scope. ADR-009 now selects Cloudflare-hosted R1; the local evidence below remains useful but does not represent the hosted target or its current implementation status. Consult `PROGRESS.md` and the canonical requirement register for current status.
 
 ## User outcome
 

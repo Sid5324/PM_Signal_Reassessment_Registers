@@ -25,7 +25,7 @@
       "statement": "Create/edit/archive research project",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot"
+      "verification_method": "TE-P2-001; TE-P2-002; TE-P2-018 synthetic snapshot; TE-P3-001 (SQLite schema only)"
     },
     {
       "decision_ref": "ADR-008",
@@ -39,7 +39,7 @@
       "statement": "Add/remove up to 3 competitor apps",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore"
+      "verification_method": "TE-P2-019 synthetic product selection, limits, duplicate detection and snapshot restore; TE-P3-001 (SQLite schema only)"
     },
     {
       "decision_ref": "ADR-006",

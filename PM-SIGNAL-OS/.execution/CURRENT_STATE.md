@@ -5,7 +5,8 @@
 - Canonical register: 308 rows; 25 `PARTIALLY_IMPLEMENTED`, 283 `PROPOSED`; no fully evidenced requirement.
 - Release distribution: R1 has 25 partial and 132 proposed rows; R2 59 proposed; R3 61 proposed; R4 31 proposed.
 - Local R1 proof: deterministic TypeScript/React browser flow; synthetic CSV import, provenance, product comparison, manually grouped themes and explicit counter-evidence, search and CSV export; optional synthetic-only browser snapshot; 21 Vitest tests and local browser safety/keyboard checks pass.
-- No production/real-data persistence, hosted authentication, tenant isolation, customer validation, production deployment, or release acceptance exists.
+- ADR-009 selects Cloudflare-hosted R1 with a small resource footprint. A candidate project schema passes six synthetic SQLite tests; no live D1 or Cloudflare runtime test has run. Existing PM Intelligence resources were inventoried read-only; their relationship to this project and the account's billing plan are unverified.
+- No PM Signal OS production/real-data persistence, hosted authentication, tenant isolation, customer validation, production deployment, or release acceptance exists.
 
 ## Phase status
 
@@ -13,9 +14,9 @@ Phases 0-4 are partial. Phases 5-8 are not started. `TASK.md` contains older tes
 
 ## Current batch
 
-`R1-B05`, `R1-B09`, and `R1-B12` through `R1-B27` are complete with partial synthetic evidence. Next: inspect the R1 project lifecycle requirements and implement a bounded local project-management increment. Check the budget and blockers first.
+`R1-B05`, `R1-B09`, and `R1-B12` through `R1-B27` are complete with partial synthetic evidence. `R1-B28` is in progress: a hosted project schema has synthetic SQLite evidence; implement and test the Cloudflare application, authenticated ownership checks and controlled D1 integration next. Check budget and blockers first.
 
-ADR-008 selects a local-first, single-user R1. Synthetic snapshot lifecycle is partially tested; migration, recovery, real-source rights and release evidence remain open.
+ADR-008's local-first deployment direction is superseded by ADR-009. The synthetic snapshot is a development artifact; migration, recovery, real-source rights and release evidence remain open.
 
 The supplied repository-reuse addendum was imported additively under `02_RESEARCH/`, `12_EXECUTION/` and `13_TRACEABILITY/`; its candidates remain unapproved research leads. All 16 source manifest entries matched their hashes.
 

@@ -1,6 +1,6 @@
 # ADR-008: R1 local-first delivery profile
 
-Status: SELECTED for R1 planning and implementation
+Status: SUPERSEDED for R1 deployment direction by ADR-009 after the project owner selected Cloudflare hosting. The local synthetic implementation remains feasibility evidence.
 
 Authority: project owner delegated product and technical choices in the current execution conversation.
 Scope: local single-user R1; no paid services or overages.

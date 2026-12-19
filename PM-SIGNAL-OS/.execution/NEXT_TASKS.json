@@ -17,7 +17,7 @@
       "requirement_ids": [],
       "status": "PARTIALLY_RESOLVED",
       "blocked_by": ["D-03", "D-04"],
-      "next_action": "ADR-008 records the user-delegated local-first product direction; validate target-user assumptions and establish real-source rights and formal release authority."
+      "next_action": "ADR-009 records the user-selected Cloudflare-hosted direction; validate target-user assumptions and establish real-source rights and formal release authority."
     },
     {
       "id": "R1-B06",
@@ -26,7 +26,7 @@
       "requirement_ids": ["FR-006", "FR-008", "M03", "M10"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": ["D-03"],
-      "next_action": "Choose a reversible local boundary or obtain approved persistence/retention decisions."
+      "next_action": "Design authenticated Cloudflare-backed signal storage with synthetic fixtures; establish rights and retention before real data."
     },
     {
       "id": "R1-B09",
@@ -174,12 +174,12 @@
     },
     {
       "id": "R1-B28",
-      "title": "Local project lifecycle",
+      "title": "Cloudflare-hosted project lifecycle",
       "release": "R1",
       "requirement_ids": ["FR-001", "M01"],
-      "status": "READY_AFTER_ACTIVE_BATCH",
-      "blocked_by": [],
-      "next_action": "Inspect project create/edit/archive requirements and choose a bounded synthetic local increment; preserve snapshot compatibility."
+      "status": "IN_PROGRESS",
+      "blocked_by": ["E-03"],
+      "next_action": "TE-P3-001 records synthetic SQLite schema checks. Confirm existing resource ownership and account no-spend limits; implement authenticated project operations and test a controlled D1 target."
     },
     {
       "id": "R1-B16",

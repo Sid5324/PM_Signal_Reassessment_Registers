@@ -4,7 +4,7 @@ Evidence-led product intelligence and AI product-management workspace. This repo
 
 ## Current state
 
-Phase 0 (recovery and research) is in progress. The supplied consolidated v2.0 planning package is preserved under `00_INPUT_REFERENCE/` and remains the evidence baseline. Its own status is proposed / unvalidated: no build, deployment, connector, licence, or customer-validation result has been inherited as verified.
+Phases 0–4 are partial. The project owner selected Cloudflare as the R1 hosting direction with a small resource footprint; hosted implementation is not yet verified. The supplied consolidated v2.0 planning package is preserved under `00_INPUT_REFERENCE/` as the evidence baseline. See [verified progress](PROGRESS.md) and [ADR-009](04_ARCHITECTURE/ADR-009_R1_CLOUDFLARE_HOSTED.md).
 
 The first product increment remains the R1 vertical slice: import → analyse → inspect evidence → compare products → identify opportunity → export brief. Work may advance only when its requirements, source rights, security controls, test evidence and zero-spend feasibility are recorded.
 
