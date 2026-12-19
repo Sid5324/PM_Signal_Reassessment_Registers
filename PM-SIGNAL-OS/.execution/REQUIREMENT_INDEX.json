@@ -165,7 +165,7 @@
       "statement": "Human correction of labels/membership",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007 local UI and browser proof"
+      "verification_method": "TE-P1-001: npm run check (14 passing local synthetic tests); TE-P2-001/002/007/011 local UI and keyboard browser proof"
     },
     {
       "decision_ref": "",
@@ -4113,7 +4113,7 @@
       "statement": "Minimise personal data; provide delete/export controls.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006: local UI, browser smoke and synthetic content-safety/export evidence (13 total Vitest tests)"
+      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006/011: local UI, browser smoke and synthetic content-safety/keyboard evidence"
     },
     {
       "decision_ref": "ADR-006",
@@ -4127,7 +4127,7 @@
       "statement": "Keyboard-operable controls, semantic structure, contrast and focus visibility.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P2-002/004/006: browser keyboard dialog, initial axe rules and content-safety keyboard evidence"
+      "verification_method": "TE-P2-002/004/006/011: browser keyboard dialog, initial axe rules and correction/deletion keyboard evidence"
     },
     {
       "decision_ref": "",

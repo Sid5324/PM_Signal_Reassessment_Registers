@@ -2,24 +2,24 @@
 
 ## Verified state
 - Requirements: 308 total; 17 partial; 291 proposed.
-- Test-log summary: 11/11 fixed checks passed.
+- Test-log summary: 12/12 fixed checks passed.
 
 ## Active batch
-# Active Batch: R1-B14 - Keyboard Candidate and Export Flow
+# Active Batch: R1-B15 - Keyboard Correction and Deletion Flow
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `FR-013`, `FR-014`, `NFR-004`; partial evidence only.
+Requirements: `FR-011`, `NFR-004`, `NFR-005`; partial evidence only.
 
 ## Outcome
 
-`test/browser_keyboard_export.py` uses Tab and Enter to load the synthetic demo, import it and download a Markdown brief. It verifies keyboard focus visibility on targeted buttons, candidate evidence and limitation lists, the downloaded filename and sections, and absence of browser console errors. Recorded as `TE-P2-010`. `npm run check` passed 16 tests and traceability validation found 308 matching rows. This is not a full keyboard, screen-reader, zoom, durable deletion or accessibility conformance test.
+`test/browser_keyboard_correction_delete.py` uses keyboard navigation to load and import the synthetic demo, correct an intent, cancel source removal, reopen the dialog and confirm removal of session signals. It verifies the safe initial dialog focus, focus return and status announcement. Recorded as `TE-P2-011`; 16 tests, build and relevant browser regressions passed. This is not a full keyboard, screen-reader, zoom, durable deletion or accessibility conformance test.
 
-The supplied repository-reuse addendum was imported additively; its source manifest verified 16 files. No external dependency or repository was adopted.
+The dialog explicitly focuses Keep source after opening. Staged CSV text remains after session-signal removal and requires separate work.
 
 ## Next batch
 
-R1-B15: assess and test synthetic keyboard correction and source deletion, subject to a fresh budget and blocker check.
+R1-B17: address the staged-CSV retention boundary, subject to a fresh budget and blocker check.
 
 ## Open blockers
 # Open Blockers and Decisions
@@ -37,4 +37,4 @@ R1-B15: assess and test synthetic keyboard correction and source deletion, subje
 Safe local synthetic work may continue only where it does not assume a resolution above.
 
 ## Next action
-Assess and test a synthetic keyboard-only correction and source-deletion journey; do not claim durable deletion or accessibility conformance.
+Investigate and correct retention of staged synthetic CSV after source removal, including browser file input, cancel behavior and tests; do not claim durable erasure.

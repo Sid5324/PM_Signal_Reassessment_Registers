@@ -47,6 +47,7 @@ function suggestedMapping(headers: readonly string[]): Record<string, string> {
 export function App() {
   const store = useRef(new InMemoryEvidenceStore());
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const keepSourceRef = useRef<HTMLButtonElement>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("Which recurring product problems have evidence across products?");
   const [sourceRights, setSourceRights] = useState<SourceRights>("unknown");
@@ -65,7 +66,10 @@ export function App() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (deleteOpen && !dialog.open) dialog.showModal();
+    if (deleteOpen && !dialog.open) {
+      dialog.showModal();
+      keepSourceRef.current?.focus();
+    }
     if (!deleteOpen && dialog.open) dialog.close();
   }, [deleteOpen]);
 
@@ -270,7 +274,7 @@ export function App() {
           <h2 id="delete-title">Remove this local source?</h2>
           <p id="delete-description">This removes session signals and marks a linked claim stale. This cannot be undone in the current session.</p>
           <button type="button" className="danger" onClick={deleteSource}>Remove source</button>
-          <button type="button" className="quiet" autoFocus onClick={() => setDeleteOpen(false)}>Keep source</button>
+          <button ref={keepSourceRef} type="button" className="quiet" onClick={() => setDeleteOpen(false)}>Keep source</button>
         </div>
       </dialog>
     </main>

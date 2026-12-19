@@ -69,9 +69,18 @@
       "title": "Keyboard correction and deletion flow",
       "release": "R1",
       "requirement_ids": ["FR-011", "NFR-004", "NFR-005"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-011; staged CSV remains after source removal and requires separate work."
+    },
+    {
+      "id": "R1-B17",
+      "title": "Staged CSV removal boundary",
+      "release": "R1",
+      "requirement_ids": ["NFR-004"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Assess and test a synthetic keyboard-only correction and source-deletion journey; do not claim durable deletion or accessibility conformance."
+      "next_action": "Investigate and correct retention of staged synthetic CSV after source removal, including browser file input, cancel behavior and tests; do not claim durable erasure."
     },
     {
       "id": "R1-B16",
