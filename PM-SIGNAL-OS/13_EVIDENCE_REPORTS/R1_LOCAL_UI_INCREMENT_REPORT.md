@@ -7,7 +7,7 @@ Status: **PARTIAL**
 
 `12_IMPLEMENTATION/phase-1-local-harness/` includes a local Vite/React browser interface over the tested deterministic core. It offers a session-only research question; explicit source-rights selection; bounded CSV selection through the browser file control or pasted CSV text; visible mapping; invalid/duplicate counts; escaped evidence text; local intent correction with old-to-new session history; a deterministic candidate brief with visible supporting/counter evidence identifiers and limitations; a fixed-name UTF-8 Markdown download containing evidence IDs rather than raw evidence text; and source removal that marks linked local claims stale.
 
-The interface never uses a selected file path. It reads the browser-provided `File` object only after a 256 KiB size check, keeps content in session memory, and sends no file content to a service. Mapping state uses null-prototype records and blocks prototype-sensitive column names. The local removal dialog focuses Keep source each time it opens and supports keyboard Escape cancellation and returned focus. Removal clears session signals, but the staged CSV text remains in the input; it is not a complete local erasure mechanism.
+The interface never uses a selected file path. It reads the browser-provided `File` object only after a 256 KiB size check, keeps content in session memory, and sends no file content to a service. Mapping state uses null-prototype records and blocks prototype-sensitive column names. The local removal dialog focuses Keep source each time it opens and supports keyboard Escape cancellation and returned focus. Confirmed removal clears session signals and staged CSV text, selected file, mapping, result and rights selection; stale pending file reads/imports cannot restage them. It does not erase the original file, exports or prove secure memory wiping.
 
 The visual direction is intentionally an evidence desk rather than a dashboard: paper-toned surface, large editorial heading, restrained amber warning marker and dense-but-readable mapping/result panels.
 
@@ -25,6 +25,7 @@ The visual direction is intentionally an evidence desk rather than a dashboard: 
 | Rendered browser export-boundary path | PASS - two generated Markdown downloads have the fixed filename and byte-identical LF-only UTF-8 content, include candidate/evidence/limitation metadata, and omit raw imported text; no console errors |
 | Rendered browser candidate-evidence path | PASS - labelled candidate evidence and limitation lists expose IDs, name the empty counter-evidence state after correction, and omit raw imported text; no console errors |
 | Rendered keyboard correction/deletion path | PASS - keyboard correction, safe default focus on opening/reopening, Escape/focus return, and keyboard-confirmed session-signal removal; no console errors |
+| Rendered staged removal path | PASS - cancel preserves staging; confirm clears staging and session signals, and delayed reads/imports cannot restore removed data; no console errors |
 | Automated accessibility rules | PASS - local axe-core 4.14.1 returned 0 violations for WCAG 2/2.1/2.2 A/AA tags on the initial rendered page |
 | Screenshot review | PASS - `test-artifacts/browser-smoke.png` and `test-artifacts/browser-candidate-evidence.png` reviewed locally |
 
@@ -38,4 +39,4 @@ This is not a deployable product, local persistence implementation, multi-user a
 
 ## Next safe work
 
-Address the staged-CSV retention on session source removal; complete manual screen-reader, 200% zoom and reduced-motion checks; choose a local persistence/backup/retention design. Hosted deployment remains a separate user decision.
+Investigate repeated-import consistency in the in-memory store; complete manual screen-reader, 200% zoom and reduced-motion checks; choose a local persistence/backup/retention design. Hosted deployment remains a separate user decision.

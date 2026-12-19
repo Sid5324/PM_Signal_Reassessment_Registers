@@ -49,6 +49,8 @@ export function App() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const keepSourceRef = useRef<HTMLButtonElement>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const stagingGeneration = useRef(0);
   const [question, setQuestion] = useState("Which recurring product problems have evidence across products?");
   const [sourceRights, setSourceRights] = useState<SourceRights>("unknown");
   const [csv, setCsv] = useState("");
@@ -79,6 +81,7 @@ export function App() {
   }
 
   function stageCsv(nextCsv: string) {
+    stagingGeneration.current += 1;
     setCsv(nextCsv);
     setResult(null);
     try {
@@ -89,6 +92,7 @@ export function App() {
   }
 
   function loadDemo() {
+    if (fileInputRef.current) fileInputRef.current.value = "";
     stageCsv(SAMPLE);
     setSourceRights("synthetic");
     announce("Synthetic demonstration loaded. Review the mapping before validation.");
@@ -97,15 +101,19 @@ export function App() {
   async function chooseFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.item(0);
     if (!file) return;
+    const generation = ++stagingGeneration.current;
     if (file.size > MAX_IMPORT_BYTES) {
       announce(`Selected file exceeds the ${MAX_IMPORT_BYTES} byte local limit.`, true);
       event.currentTarget.value = "";
       return;
     }
     try {
-      stageCsv(await file.text());
+      const text = await file.text();
+      if (generation !== stagingGeneration.current) return;
+      stageCsv(text);
       announce(`${file.name} staged in this browser session. Confirm source rights before import.`);
     } catch {
+      if (generation !== stagingGeneration.current) return;
       announce("The selected file could not be read in this browser session.", true);
     }
   }
@@ -122,6 +130,7 @@ export function App() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const generation = stagingGeneration.current;
     if (question.trim().length === 0) {
       announce("A research question is required.", true);
       questionRef.current?.focus();
@@ -140,6 +149,7 @@ export function App() {
         columnMap,
         budget: { remainingImportOperations: 1, remainingWrites: 100 },
       }, new Date().toISOString());
+      if (generation !== stagingGeneration.current) return;
       setResult(next);
       if (next.state === "succeeded") {
         store.current.addSignals("local_r1", next.records);
@@ -150,6 +160,7 @@ export function App() {
         announce(next.reason, true);
       }
     } catch (error) {
+      if (generation !== stagingGeneration.current) return;
       announce(error instanceof Error ? error.message : "Import could not be validated.", true);
     }
   }
@@ -164,8 +175,14 @@ export function App() {
   }
 
   function deleteSource() {
+    stagingGeneration.current += 1;
     const removed = store.current.deleteSource("local_r1", "source_demo");
     setRecords([]);
+    setCsv("");
+    setMapping(Object.create(null) as Record<string, string>);
+    setResult(null);
+    setSourceRights("unknown");
+    if (fileInputRef.current) fileInputRef.current.value = "";
     setDeleteOpen(false);
     announce(`Source removed locally. ${removed.length} signals removed; linked claim is stale.`);
   }
@@ -194,7 +211,7 @@ export function App() {
           <textarea ref={questionRef} id="question" value={question} onChange={(event) => setQuestion(event.target.value)} aria-invalid={question.trim().length === 0 || undefined} aria-describedby="question-help" rows={3} />
           <p id="question-help" className="helper">Required. This stays in session memory and frames the local review.</p>
           <label htmlFor="rights">Source rights</label>
-          <select id="rights" value={sourceRights} onChange={(event) => setSourceRights(event.target.value as SourceRights)}>
+            <select id="rights" value={sourceRights} onChange={(event) => { stagingGeneration.current += 1; setSourceRights(event.target.value as SourceRights); }}>
             <option value="unknown">Not confirmed - import blocked</option>
             <option value="synthetic">Synthetic demonstration</option>
             <option value="authorized">I am authorised to process this local CSV</option>
@@ -204,10 +221,10 @@ export function App() {
         <section className="panel">
           <p className="step">02 / map</p>
           <label htmlFor="csv-file">Use local CSV file</label>
-          <input id="csv-file" type="file" accept=".csv,text/csv" onChange={chooseFile} aria-describedby="csv-file-help" />
+          <input ref={fileInputRef} id="csv-file" type="file" accept=".csv,text/csv" onChange={chooseFile} aria-describedby="csv-file-help" />
           <p id="csv-file-help" className="helper">Maximum {MAX_IMPORT_BYTES} bytes. The browser reads the selected file; no path or file content is sent to a service.</p>
           <label htmlFor="csv">CSV text</label>
-          <textarea id="csv" value={csv} onChange={(event) => { setCsv(event.target.value); setResult(null); }} placeholder="Paste authorised CSV text or select a local CSV." aria-describedby="csv-file-help" rows={8} />
+          <textarea id="csv" value={csv} onChange={(event) => { stagingGeneration.current += 1; setCsv(event.target.value); setResult(null); }} placeholder="Paste authorised CSV text or select a local CSV." aria-describedby="csv-file-help" rows={8} />
           {headers.length > 0 && <fieldset>
             <legend>Column mapping</legend>
             {headers.map((header) => {
@@ -269,10 +286,10 @@ export function App() {
           <button type="button" className="danger" onClick={() => setDeleteOpen(true)}>Delete declared source</button>
         </section>
       </section>}
-      <dialog ref={dialogRef} className="dialog" aria-labelledby="delete-title" aria-describedby="delete-description" onCancel={(event) => { event.preventDefault(); setDeleteOpen(false); }} onClose={() => setDeleteOpen(false)}>
+      <dialog ref={dialogRef} className="dialog" aria-labelledby="delete-title" aria-describedby="delete-description" onCancel={(event) => { event.preventDefault(); setDeleteOpen(false); }} onClose={(event) => { if (!event.currentTarget.open) setDeleteOpen(false); }}>
         <div className="dialog-card">
           <h2 id="delete-title">Remove this local source?</h2>
-          <p id="delete-description">This removes session signals and marks a linked claim stale. This cannot be undone in the current session.</p>
+          <p id="delete-description">This removes session signals, clears all staged CSV text and the selected file, and marks a linked claim stale. This cannot be undone in the current session.</p>
           <button type="button" className="danger" onClick={deleteSource}>Remove source</button>
           <button ref={keepSourceRef} type="button" className="quiet" onClick={() => setDeleteOpen(false)}>Keep source</button>
         </div>

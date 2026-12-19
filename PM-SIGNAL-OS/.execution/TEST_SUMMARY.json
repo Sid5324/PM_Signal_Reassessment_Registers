@@ -41,6 +41,10 @@
       "log": ".execution/logs/browser-smoke-latest.log",
       "status": "PASS"
     },
+    "browser_staged_removal": {
+      "log": ".execution/logs/browser-staged-removal-latest.log",
+      "status": "PASS"
+    },
     "build": {
       "log": ".execution/logs/build-latest.log",
       "status": "PASS"

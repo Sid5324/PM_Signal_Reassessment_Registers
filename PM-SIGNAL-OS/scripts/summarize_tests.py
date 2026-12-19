@@ -20,6 +20,7 @@ LOGS = {
     "browser_keyboard_export": "browser-keyboard-export-latest.log",
     "browser_keyboard_correction_delete": "browser-keyboard-correction-delete-latest.log",
     "browser_smoke": "browser-smoke-latest.log",
+    "browser_staged_removal": "browser-staged-removal-latest.log",
     "build": "build-latest.log",
     "unit_and_type": "test-latest.log",
 }

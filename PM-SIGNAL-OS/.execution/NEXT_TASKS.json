@@ -78,9 +78,18 @@
       "title": "Staged CSV removal boundary",
       "release": "R1",
       "requirement_ids": ["NFR-004"],
+      "status": "COMPLETED",
+      "blocked_by": [],
+      "next_action": "Recorded as TE-P2-012; do not claim durable erasure or secure memory wiping."
+    },
+    {
+      "id": "R1-B18",
+      "title": "Repeated-import session consistency",
+      "release": "R1",
+      "requirement_ids": ["FR-003", "FR-006", "M10"],
       "status": "READY_AFTER_ACTIVE_BATCH",
       "blocked_by": [],
-      "next_action": "Investigate and correct retention of staged synthetic CSV after source removal, including browser file input, cancel behavior and tests; do not claim durable erasure."
+      "next_action": "Investigate repeated synthetic imports and reconcile the visible ledger with the in-memory store, claims and removal counts; keep all data session-only."
     },
     {
       "id": "R1-B16",

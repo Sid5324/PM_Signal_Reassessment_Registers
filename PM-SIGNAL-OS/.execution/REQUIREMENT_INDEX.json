@@ -4113,7 +4113,7 @@
       "statement": "Minimise personal data; provide delete/export controls.",
       "status": "PARTIALLY_IMPLEMENTED",
       "type": "NON_FUNCTIONAL_REQUIREMENT",
-      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006/011: local UI, browser smoke and synthetic content-safety/keyboard evidence"
+      "verification_method": "TE-P1-004: 12 deterministic core tests; TE-P2-001/002/006/011/012: local UI, browser smoke and synthetic content-safety/keyboard evidence"
     },
     {
       "decision_ref": "ADR-006",

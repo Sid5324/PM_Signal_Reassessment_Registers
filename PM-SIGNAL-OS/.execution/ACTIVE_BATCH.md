@@ -1,15 +1,15 @@
-# Active Batch: R1-B15 - Keyboard Correction and Deletion Flow
+# Active Batch: R1-B17 - Staged CSV Removal Boundary
 
 Status: COMPLETE  
 Release: R1  
-Requirements: `FR-011`, `NFR-004`, `NFR-005`; partial evidence only.
+Requirements: `NFR-004`; partial evidence only.
 
 ## Outcome
 
-`test/browser_keyboard_correction_delete.py` uses keyboard navigation to load and import the synthetic demo, correct an intent, cancel source removal, reopen the dialog and confirm removal of session signals. It verifies the safe initial dialog focus, focus return and status announcement. Recorded as `TE-P2-011`; 16 tests, build and relevant browser regressions passed. This is not a full keyboard, screen-reader, zoom, durable deletion or accessibility conformance test.
+`test/browser_staged_removal.py` verifies cancellation preserves staging and signals, and confirmation clears session signals, staging, file selection, mapping, import result and source rights. Delayed file-read and import completion cannot restore removed session data. Recorded as `TE-P2-012`; 16 tests, build and relevant browser regressions passed. It does not establish secure memory wiping, source-file or export deletion, or durable deletion.
 
-The dialog explicitly focuses Keep source after opening. Staged CSV text remains after session-signal removal and requires separate work.
+The confirmation explains that all staged CSV data and file selection will be cleared. A delayed dialog close event no longer closes a reopened dialog.
 
 ## Next batch
 
-R1-B17: address the staged-CSV retention boundary, subject to a fresh budget and blocker check.
+R1-B18: investigate repeated-import session consistency, subject to a fresh budget and blocker check.
